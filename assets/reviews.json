@@ -1,0 +1,72 @@
+[
+  {
+    "id": "dfamily-homestay",
+    "rating": 5.0,
+    "reviews": [
+      {
+        "name": "Sarah Razif",
+        "date": "2024",
+        "rating": 5,
+        "comment": "Rumah cantik bersih dan selesa. Kemudahan semua lengkap. Harga yang sangat berpatutan 👍🏻👍🏻.Tuan rumah baik , mudah communicated dan sangat memahami. Thank you so much. Mmg sangat berbaloi duduk homestay ni. ❤️❤️❤️"
+      },
+      {
+        "name": "Zumaire Hasan",
+        "date": "2024",
+        "rating": 5,
+        "comment": "Homestay cantek, lokasi homestay vibe kampung, suasana pagi dia mmg AAA…. kelengkapan homestay semua cukup, tase mcm duduk rumah sendiri… owner yg sgt peramah, layanan dr owner mcm dah kenal lama…. Homestay ni Bagus utk yg ade anak ramai…"
+      },
+      {
+        "name": "Eryny Eryny",
+        "date": "2024",
+        "rating": 5,
+        "comment": "Terbaik..puas hati..semua kelengkapan cukup..harga berpatutan..susana kampung yang sangat indah...sangat recommended..layanan pun terbaik...👍👍👍..terima kasih tuan rumah..ada masa kita repeat lagi... …"
+      },{
+        "name": "Sollehah Amirudin",
+        "date": "2023",
+        "rating": 5,
+        "comment": "Homestay sangat recomended👍👍harga sgt berpatutan..semua lengkap …"
+      },{
+        "name": "Raffe RM",
+        "date": "2023",
+        "rating": 5,
+        "comment": "Owner sangat mudah berbincang...rumah bersih dan selesa."
+      },
+      {
+        "name": "Nordin Omar",
+        "date": "2023",
+        "rating": 5,
+        "comment": "5 bintang"
+      }, 
+      {
+        "name": "Mahfuz Buas",
+        "date": "2024",
+        "rating": 5,
+        "comment": "5 bintang"
+      }
+    ]
+  },
+  {
+    "id": "dzehra-homestay",
+    "rating": 5.0,
+    "reviews": [
+      {
+        "name": "Abdul Rahman Abd Jalil",
+        "date": "2026",
+        "rating": 5,
+        "comment": "Sangat memuaskan, selesa & ada parking yang luas. Vibe kampung yang menenangkan."
+      },
+      {
+        "name": "Ijal Zainal",
+        "date": "2026",
+        "rating": 5,
+        "comment": "Very Clean and well managed house. Very friendly and warm hearted owner. good location to eatery places."
+      },
+      {
+        "name": "Rosman RM",
+        "date": "2026",
+        "rating": 5,
+        "comment": "selesa & harga amat berpatutan"
+      }
+    ]
+  }
+]

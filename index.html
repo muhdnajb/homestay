@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>D'Family & D'Zehra Homestay — Homestay Keluarga di Kg Sebatu, Merlimau, Melaka</title>
+  <meta name="description" content="Homestay keluarga yang selesa dan minimalis di Kg Sebatu, Merlimau, Melaka. Terokai D'Family Homestay dan D'Zehra Homestay dengan harga telus dan sebut harga segera." />
+
+  <!-- Apply saved / system theme before first paint to avoid a flash -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("dstay-theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- FONTS
+       Titles:          Playfair Display (Google Fonts)
+       Text & captions: Satoshi (Fontshare)
+       Numbers & data:  Space Grotesk (assets/fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+  <link rel="preload" as="image" href="assets/images/web/hero-1280.webp" imagesrcset="assets/images/web/hero-800.webp 800w, assets/images/web/hero-1280.webp 1280w, assets/images/web/hero-1920.webp 1920w" imagesizes="(min-width: 1280px) 1216px, calc(100vw - 32px)" fetchpriority="high">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            data: ['"Space Grotesk"', 'Satoshi', 'sans-serif'],
+            sans: ['Satoshi', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF8F5',
+            linen: '#F2EFE9',
+            softblack: '#121315',
+            softsurface: '#1A1C20',
+            softborder: '#2A2D34',
+            sage: { light: '#E3ECE6', DEFAULT: '#84A59D', deep: '#4A6B63', darkbg: '#1E2A27' },
+            peach: { light: '#F9EAE1', DEFAULT: '#E59872', deep: '#B86843', darkbg: '#2D221D' },
+            slatepastel: { light: '#E8EEF2', DEFAULT: '#7C93A6', darkbg: '#1E252B' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @font-face { font-family: 'Space Grotesk'; src: url('assets/fonts/space-grotesk-latin.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+    :root {
+      --font-title: 'Playfair Display', Georgia, serif;
+      --font-text: 'Satoshi', system-ui, sans-serif;
+      --font-data: 'Space Grotesk', 'Satoshi', sans-serif;
+    }
+    body { font-family: var(--font-text); font-weight: 450; -webkit-font-smoothing: antialiased; }
+
+    /* Type scale: one class per role, used by every screen */
+    .t-section, .t-title, .t-card, .t-option { font-family: var(--font-title); font-kerning: normal; }
+    .t-section { font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem); line-height: 1.16; font-weight: 400; letter-spacing: -.005em; }
+    .t-title   { font-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem); line-height: 1.2; font-weight: 400; }
+    .t-card    { font-size: clamp(1.25rem, 1.15rem + .4vw, 1.375rem); line-height: 1.3; font-weight: 600; }
+    .t-option  { font-size: 1.125rem; line-height: 1.35; font-weight: 600; }
+    .t-item    { font-family: var(--font-text); font-size: .9375rem; line-height: 1.35; font-weight: 700; }
+    .t-eyebrow { font-family: var(--font-text); font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .t-label   { font-family: var(--font-text); font-size: .75rem; line-height: 1.4; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .t-caption { font-family: var(--font-text); font-size: .8125rem; line-height: 1.45; }
+    .t-stat    { font-family: var(--font-data); font-size: clamp(1.875rem, 1.6rem + 1vw, 2.25rem); line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+    .t-price   { font-family: var(--font-data); font-size: clamp(1rem, .9rem + .4vw, 1.125rem); line-height: 1.4; font-weight: 600; white-space: nowrap; }
+    .font-data { font-variant-numeric: tabular-nums; }
+    [hidden] { display: none !important; }
+    /* Even line breaks: no single stranded words in headings or intros */
+    h1, h2, h3, h4, p { text-wrap: pretty; }
+    @media (min-width: 640px) { h1, h2, h3, h4 { text-wrap: balance; } }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #84A59D; outline-offset: 3px; }
+
+    /* ===================== MOTION =====================
+       One timing system for the whole page. Only opacity and transform are animated (cheap for phones);
+       hover effects only run on devices with a real mouse; everything is switched off for reduced-motion users. */
+    :root { --ease-out: cubic-bezier(.16,1,.3,1); --ease-soft: cubic-bezier(.4,0,.2,1); --dur-fast: .2s; --dur: .35s; --dur-slow: .75s; }
+
+    /* Scroll reveal (IntersectionObserver)
+       A group is marked [data-sr]; its pieces are [data-sr-item] or the children of [data-sr-children], in reading order.
+       Content is visible by default. Only groups that start below the first screen are set to .pending; when they reach
+       the screen their pieces fade and slide up one after another. If script never runs, nothing is ever hidden. */
+    [data-sr-item], [data-sr-children] > * {
+      transition: opacity .7s var(--ease-out), transform .8s var(--ease-out);
+      transition-delay: calc(var(--sr-i, 0) * 85ms);
+    }
+    [data-sr].pending [data-sr-item], [data-sr].pending [data-sr-children] > * { opacity: 0; transform: translate3d(0, 18px, 0); }
+    [data-sr].pending h2[data-sr-item], [data-sr].pending h3[data-sr-item] { transform: translate3d(0, 22px, 0); }
+    @media (max-width: 639px) {
+      [data-sr-item], [data-sr-children] > * { transition-delay: calc(var(--sr-i, 0) * 60ms); }
+      [data-sr].pending [data-sr-item], [data-sr].pending [data-sr-children] > *,
+      [data-sr].pending h2[data-sr-item], [data-sr].pending h3[data-sr-item] { transform: translate3d(0, 12px, 0); }
+    }
+    .sr-instant [data-sr-item], .sr-instant [data-sr-children] > * { transition: none !important; }
+    @media print { [data-sr].pending [data-sr-item], [data-sr].pending [data-sr-children] > * { opacity: 1 !important; transform: none !important; } }
+
+    /* Hero: photo settles in, text rises after it */
+    @keyframes hero-settle { from { transform: scale(1.12); } to { transform: scale(1.05); } }
+    @keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+    @keyframes lift { from { transform: translate3d(0, 10px, 0); } to { transform: none; } }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+    @keyframes spin-in { from { transform: rotate(-90deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes slide-in-x { from { opacity: 0; transform: translate3d(10px, 0, 0); } to { opacity: 1; transform: none; } }
+    @keyframes lb-zoom { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes drop-in { from { opacity: 0; transform: translate3d(0, -8px, 0); } to { opacity: 1; transform: none; } }
+    @keyframes bar-up { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
+    .hero-img { transform: scale(1.05); animation: hero-settle 1.8s var(--ease-out) both; }
+    .hero-in > * { animation: lift .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+
+    /* Buttons and button-like links: same timing everywhere, gentle press feedback */
+    html :is(button, a[href][class*="rounded"]) { transition-property: color, background-color, border-color, opacity, box-shadow, transform, scale, translate; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-soft); }
+    html :is(button, a[href][class*="rounded"]):not(:disabled):active { scale: .97; }
+
+    /* Images: soft cross-fade between photos, slow zoom on hover */
+    .gallery-fade { transition: opacity .45s var(--ease-soft), transform .9s var(--ease-out); }
+    .gallery-fade.is-swapping { opacity: .35; transform: scale(1.015); }
+    .ficon { transition: transform var(--dur) var(--ease-out); }
+    .lift-card { transition: translate var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) {
+      .stage:hover .gallery-fade:not(.is-swapping) { transform: scale(1.035); }
+      .lift:hover { translate: 0 -2px; box-shadow: 0 10px 24px -14px rgba(18,19,21,.45); }
+      .lift-card:hover { translate: 0 -3px; box-shadow: 0 18px 40px -24px rgba(18,19,21,.35); }
+      .facility:hover .ficon { transform: translate3d(0, -3px, 0) rotate(-5deg); }
+      .thumb:hover { translate: 0 -2px; }
+    }
+
+    /* Homestay toggle: springy sliding highlight, solid icon when chosen, faint hover tint */
+    .seg { box-shadow: inset 0 1px 2px rgba(18,19,21,.06); }
+    .seg-indicator { transition: transform .5s cubic-bezier(.34,1.3,.64,1), background-color .35s var(--ease-soft), box-shadow .35s var(--ease-soft); }
+    .seg-sage  { background-color: #4A6B63; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 18px -6px rgba(74,107,99,.7); }
+    .seg-peach { background-color: #B86843; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 18px -6px rgba(184,104,67,.7); }
+    .seg-tab { isolation: isolate; }
+    .seg-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: currentColor; opacity: 0; transition: opacity var(--dur-fast) var(--ease-soft); }
+    .seg-tab i { transition: transform var(--dur) var(--ease-out); }
+    .seg-tab[aria-selected="true"] i { transform: scale(1.1); }
+    .seg-tab:focus-visible { outline: 2px solid #84A59D; outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) {
+      .seg-tab[aria-selected="false"]:hover::before { opacity: .06; }
+      .seg-tab[aria-selected="false"]:hover i { transform: translate3d(0, -1px, 0) rotate(-6deg); }
+    }
+
+    /* Nights slider: value bubble that follows the handle */
+    .range-bubble { position: absolute; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+      padding: 3px 10px; border-radius: 999px; background: #1B1D21; color: #fff; font: 600 12px/1.5 var(--font-data); transition: left .12s var(--ease-soft); }
+    .range-bubble::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); border: 5px solid transparent; border-top-color: #1B1D21; }
+    .dark .range-bubble { background: #F3F4F6; color: #121315; }
+    .dark .range-bubble::after { border-top-color: #F3F4F6; }
+
+    /* Top menu: underline grows on hover and stays on the section you're reading */
+    .nav-link { position: relative; display: inline-flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 999px;
+      transition: color var(--dur) var(--ease-soft), background-color var(--dur) var(--ease-soft); }
+    .nav-link i { transition: transform var(--dur) var(--ease-out); }
+    .nav-link[aria-current="true"] { background: #E3ECE6; color: #4A6B63; }
+    .dark .nav-link[aria-current="true"] { background: #1E2A27; color: #84A59D; }
+    .nav-link[aria-current="true"] i::before { font-weight: inherit; }
+    /* Label tooltip under each icon: shows on hover and keyboard focus */
+    .nav-link::after { content: attr(data-label); position: absolute; top: calc(100% + 8px); left: 50%; z-index: 50; padding: 4px 9px; border-radius: 8px;
+      background: #1B1D21; color: #fff; font: 600 12px/1.4 var(--font-text); white-space: nowrap; pointer-events: none;
+      opacity: 0; transform: translate(-50%, -4px); transition: opacity var(--dur-fast) var(--ease-soft), transform var(--dur) var(--ease-out); }
+    .dark .nav-link::after { background: #F3F4F6; color: #121315; }
+    .nav-link:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover { color: #1B1D21; background: rgba(0,0,0,.05); }
+      .dark .nav-link:hover { color: #fff; background: rgba(255,255,255,.07); }
+      .nav-link[aria-current="true"]:hover { background: #E3ECE6; color: #4A6B63; }
+      .dark .nav-link[aria-current="true"]:hover { background: #1E2A27; color: #84A59D; }
+      .nav-link:hover i { transform: translate3d(0, -1px, 0); }
+      .nav-link:hover::after { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .mobile-link[aria-current="true"] { color: #4A6B63; }
+    .dark .mobile-link[aria-current="true"] { color: #84A59D; }
+    .mobile-link { transition: color var(--dur) var(--ease-soft), padding-left var(--dur) var(--ease-out); }
+    .mobile-link[aria-current="true"] { padding-left: .5rem; }
+
+    /* Amenity cards */
+    .amenity { border-radius: 1.25rem; background: rgba(255,255,255,.7); border: 1px solid rgba(0,0,0,.08); }
+    .dark .amenity { background: #1A1C20; border-color: rgba(255,255,255,.08); }
+    .amenity-head { display: flex; width: 100%; align-items: center; gap: .875rem; padding: 1rem; }
+    /* Cards in a row share the same height (matches the tallest card at each size) */
+    @media (min-width: 640px) { .amenity-head { min-height: 7.125rem; } }
+    @media (min-width: 1280px) { .amenity-head { min-height: 5.875rem; } }
+    @media (hover: hover) and (pointer: fine) { .amenity:hover .ficon { transform: translate3d(0, -2px, 0) rotate(-5deg); } }
+
+    /* Header gains a soft shadow once the page scrolls */
+    #navbar { transition: box-shadow var(--dur) var(--ease-soft), background-color .3s; }
+    #navbar.scrolled { box-shadow: 0 8px 28px -18px rgba(18,19,21,.35); }
+
+    /* Menus, dialogs and small state changes */
+    #mobileDrawer:not(.hidden) { animation: drop-in .3s var(--ease-out) both; }
+    #mobileDrawer:not(.hidden) .mobile-link { animation: rise .4s var(--ease-out) both; animation-delay: calc(.04s + var(--i, 0) * 40ms); }
+    .spin-in { animation: spin-in .35s var(--ease-out); }
+    .pop { animation: pop .35s var(--ease-out); }
+    .review-in { animation: slide-in-x .45s var(--ease-out) both; }
+    #lightboxModal.flex { animation: fade-in .25s var(--ease-soft); }
+    .lb-in { animation: lb-zoom .4s var(--ease-out) both; }
+
+    /* Custom range slider */
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, #4A6B63 var(--fill, 0%), rgba(132,165,157,.28) var(--fill, 0%)); }
+    .dark input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(to right, #84A59D var(--fill, 0%), rgba(132,165,157,.22) var(--fill, 0%)); }
+    input[type="range"]::-moz-range-progress { height: 6px; border-radius: 999px; background: #4A6B63; }
+    .dark input[type="range"]::-moz-range-progress { background: #84A59D; }
+    input[type="range"]::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(132,165,157,.28); }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; height: 22px; width: 22px; border-radius: 50%; background: #4A6B63; border: 3px solid #FAF8F5; margin-top: -8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); transition: transform .15s ease; }
+    input[type="range"]::-moz-range-thumb { height: 16px; width: 16px; border-radius: 50%; background: #4A6B63; border: 3px solid #FAF8F5; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .dark input[type="range"]::-webkit-slider-thumb { background: #84A59D; border-color: #1A1C20; }
+    .dark input[type="range"]::-moz-range-thumb { background: #84A59D; border-color: #1A1C20; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    input[type="range"]:focus-visible { outline: 2px solid #84A59D; outline-offset: 4px; border-radius: 999px; }
+
+    .gallery-fade { transition: opacity .35s ease, transform .5s ease; }
+    /* Gallery thumbnails: balanced centred rows on phones, one centred row from 640px up */
+    .thumb-row > button { width: calc((100% - (var(--thumb-cols) - 1) * 0.5rem) / var(--thumb-cols)); }
+    @media (min-width: 640px) {
+      .thumb-row > button { width: auto; flex: 1 1 0; max-width: 6rem; min-width: 3.5rem; }
+      .thumb-row.thumb-row { justify-content: safe center; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ===================== HOST ADMIN PORTAL (demo) ===================== */
+    .admin-portal { --ink:#1B1D21; --muted:#6B6F68; --paper:#FAF8F5; --line:#E6E2DA; --accent:#4A6B63;
+      --card:#fff; --soft:#F2EFE9; --field:#FAF8F5; --btn:#1B1D21; --btn-ink:#fff; --note-bg:#F9EAE1; --note:#8A4F33; --tip-bg:#E3ECE6; --tip:#2F4A43; --danger:#A8552F;
+      position: fixed; z-index: 60; inset: 0; overflow-y: auto; padding: 22px; font-weight: 450; background: var(--paper); color: var(--ink); font-family: var(--font-text); }
+    .dark .admin-portal { --ink:#F3F4F6; --muted:#A3A8A4; --paper:#121315; --line:#2A2D34; --accent:#84A59D;
+      --card:#1A1C20; --soft:#23262B; --field:#121315; --btn:#F3F4F6; --btn-ink:#121315; --note-bg:#2D221D; --note:#E9B79C; --tip-bg:#1E2A27; --tip:#CFE0DA; --danger:#E59872; color-scheme: dark; }
+    .admin-shell { width: min(1180px, 100%); margin: 0 auto; }
+    .admin-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .admin-brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font: 600 18px var(--font-title); }
+    .admin-brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--tip-bg); color: var(--accent); font-size: 18px; }
+    .admin-demo-badge { padding: 4px 10px; border-radius: 999px; background: var(--note-bg); color: var(--note); font: 700 11px var(--font-text); letter-spacing: .08em; text-transform: uppercase; }
+    .admin-plain-button { border: 1px solid var(--line); border-radius: 999px; min-height: 38px; padding: 8px 16px; white-space: nowrap; background: var(--card); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .admin-plain-button:hover { background: var(--soft); }
+    .admin-nav { display: flex; gap: 6px; margin: 20px 0; padding: 5px; overflow-x: auto; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); scrollbar-width: none; }
+    .admin-nav-button { flex: 1 1 0; white-space: nowrap; min-height: 40px; border: 0; border-radius: 999px; padding: 9px 18px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .admin-nav-button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+    .admin-nav-button:focus-visible, .admin-btn:focus-visible, .admin-plain-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .admin-login { width: min(440px, 100%); margin: 8vh auto 0; padding: 32px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(18,19,21,.06); }
+    .admin-login h1, .admin-app h1 { margin: 0 0 8px; font: 400 30px/1.2 var(--font-title); }
+    .admin-login > p:not(.admin-warning) { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+    .admin-warning { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--note-bg); color: var(--note); font-size: 13px; line-height: 1.55; }
+    .admin-field { display: flex; flex-direction: column; gap: 7px; margin: 14px 0; }
+    .admin-field label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .admin-field input, .admin-field select, .admin-field textarea { width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink); font: 500 14px var(--font-text); }
+    .admin-field select { appearance: none; -webkit-appearance: none; padding-right: 38px; background-repeat: no-repeat; background-position: right 14px center; background-size: 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23848A85' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"); }
+    .admin-field textarea { min-height: 80px; resize: vertical; }
+    .admin-field input:focus, .admin-field select:focus, .admin-field textarea:focus { outline: 2px solid rgba(74,107,99,.25); border-color: var(--accent); }
+    .admin-btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 1px solid transparent; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .2s; }
+    .admin-btn:hover { opacity: .88; }
+    .admin-btn-secondary { background: transparent; border-color: var(--line); color: var(--ink); }
+    .admin-btn-secondary:hover { background: var(--soft); opacity: 1; }
+    .admin-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .admin-login .admin-btn, .admin-form .admin-btn { width: 100%; }
+    .admin-message { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .admin-message:empty { margin: 0; }
+    .admin-message[data-state="error"] { color: var(--danger); }
+    .admin-message[data-state="success"] { color: var(--accent); font-weight: 600; }
+    .admin-intro { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .admin-panel { min-width: 0; padding: 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+    .admin-panel h2 { margin: 0 0 16px; font: 600 20px/1.3 var(--font-title); }
+    .admin-dashboard { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .admin-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .admin-metric { padding: 15px; border-radius: 16px; background: var(--soft); }
+    .admin-metric-label { display: block; color: var(--muted); font-size: 13px; }
+    .admin-metric-value { display: block; margin-top: 7px; font: 600 23px var(--font-data); letter-spacing: -.02em; }
+    .admin-month-field { max-width: 200px; margin: 0 0 14px; }
+    .admin-recommendation { padding: 15px; border-radius: 16px; background: var(--tip-bg); color: var(--tip); font-size: 13px; line-height: 1.65; }
+    .admin-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; height: 170px; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line); }
+    .admin-chart-column { display: flex; height: 100%; min-width: 0; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+    .admin-chart-value { max-width: 100%; overflow: hidden; color: var(--muted); flex: none; font: 500 11px/1.35 var(--font-data); text-overflow: ellipsis; white-space: nowrap; }
+    .admin-chart-bar { width: min(34px, 70%); flex: 0 1 auto; min-height: 3px; border-radius: 8px 8px 2px 2px; background: #84A59D; }
+    .admin-chart-label { flex: none; color: var(--muted); font-size: 12px; }
+    .admin-hint { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .admin-form .admin-hint { margin: 14px 0 16px; }
+    .admin-workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+    .admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .admin-form-grid .admin-field { margin: 0; }
+    .admin-panel .admin-workspace { gap: 28px; margin-top: 0; }
+    .admin-field-wide { grid-column: 1 / -1; }
+    .admin-receipt { --muted:#6B6F68; --line:#E6E2DA; --accent:#4A6B63; color-scheme: light; position: relative; box-sizing: border-box; display: flex; width: min(100%, 148mm); aspect-ratio: 148 / 210; flex-direction: column; justify-content: center; margin: 0 auto; padding: clamp(18px, 4vw, 34px); border: 1px solid #D8D3C9; border-radius: 6px; background: #fff; box-shadow: 0 10px 35px rgba(18,19,21,.06); color: #1B1D21; }
+    .admin-receipt-controls { min-width: 0; }
+    .admin-receipt-kicker { margin: 0 0 12px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-align: center; }
+    .admin-receipt-settings { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .admin-receipt-settings h3 { margin: 0 0 4px; font: 600 17px/1.3 var(--font-title); }
+    .admin-receipt h3 { margin: 0; font: 600 21px/1.3 var(--font-title); text-align: center; overflow-wrap: anywhere; }
+    .admin-receipt-meta { margin: 6px 0 20px; color: var(--muted); font-size: 12px; text-align: center; overflow-wrap: anywhere; }
+    .admin-receipt-rule { margin: 14px 0; border: 0; border-top: 1px solid var(--line); }
+    .admin-receipt-row { display: flex; justify-content: space-between; gap: 14px; margin: 8px 0; font-size: 12px; text-align: left; }
+    .admin-receipt-row span:first-child { color: var(--muted); }
+    .admin-receipt-row strong { text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+    .admin-receipt-total { font-weight: 700; font-size: 15px; }
+    .admin-receipt-note { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+    .admin-receipt-actions { margin-top: 16px; text-align: center; }
+    .admin-table-wrap { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    .admin-table td:nth-child(3), #receipt-amount { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+    .admin-table th, .admin-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: pre-line; }
+    .admin-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .admin-table-action { border: 0; border-radius: 999px; min-height: 32px; padding: 4px 10px; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .admin-table-action:hover { background: var(--soft); }
+    .admin-table-action[data-delete-booking] { color: var(--danger); }
+    .admin-table td:last-child { white-space: nowrap; padding-top: 4px; }
+    .admin-table th:nth-child(3), .admin-table td:nth-child(3) { white-space: nowrap; }
+    .admin-table td:first-child { font-weight: 600; overflow-wrap: anywhere; }
+    .admin-empty { padding: 18px 0; color: var(--muted); font-size: 12px; }
+    body.admin-open { overflow: hidden; }
+
+    @media (max-width: 760px) {
+      .admin-portal { padding: 14px; }
+      .admin-dashboard, .admin-workspace { grid-template-columns: 1fr; }
+      .admin-metrics { grid-template-columns: 1fr; }
+      .admin-metric { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .admin-metric-value { margin: 0; font-size: 20px; }
+      .admin-panel { padding: 16px; }
+      .admin-topbar { margin-bottom: 18px; padding-bottom: 14px; gap: 10px; }
+      .admin-brand { font-size: 16px; gap: 8px; }
+      .admin-nav-button { padding: 9px 10px; font-size: 12px; }
+      .admin-login { margin-top: 4vh; padding: 24px 20px; }
+      .admin-login h1, .admin-app h1 { font-size: 26px; }
+      .admin-field input, .admin-field select, .admin-field textarea { font-size: 16px; } /* stops iOS zooming in on focus */
+      .admin-receipt-actions .admin-btn { width: 100%; }
+      /* booking records become cards, so nothing scrolls sideways */
+      .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .admin-table, .admin-table tbody { display: block; }
+      .admin-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .admin-table tr:last-child { border-bottom: 0; padding-bottom: 0; }
+      .admin-table td { padding: 0; border: 0; font-size: 13px; line-height: 1.55; }
+      .admin-table td:nth-child(2) { grid-row: 2; color: var(--muted); }
+      .admin-table td:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; font-weight: 600; }
+      .admin-table td:last-child { grid-row: 2; grid-column: 2; align-self: end; padding: 0; margin-right: -10px; }
+    }
+    @media (max-width: 480px) { .admin-form-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 360px) { .admin-demo-badge { display: none; } }
+
+    /* Dashboard on wide screens: two independent stacks, so short cards leave no gaps */
+    @media (min-width: 761px) {
+      #admin-module-dashboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; gap: 16px; align-items: start; }
+      #admin-module-dashboard > .admin-dashboard, #admin-module-dashboard > .admin-workspace { display: contents; }
+      #admin-module-dashboard > .admin-dashboard > :first-child { grid-column: 1; grid-row: 1 / 3; }
+      #admin-module-dashboard > .admin-dashboard > :last-child { grid-column: 2; grid-row: 1; }
+      #admin-module-dashboard > .admin-workspace > :first-child { grid-column: 1; grid-row: 3; }
+      #admin-module-dashboard > .admin-workspace > :last-child { grid-column: 2; grid-row: 2 / 4; }
+    }
+
+    /* A5 receipt printing */
+    @page { size: 148mm 210mm; margin: 0; }
+    @media print {
+      html, body { width: 148mm; height: 210mm; min-width: 148mm; min-height: 210mm; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      body.admin-open > *:not(#admin-portal) { display: none !important; }
+      #admin-portal { position: static; display: block !important; width: 148mm; height: 210mm; min-height: 210mm; overflow: hidden; margin: 0; padding: 0; background: #fff; }
+      #admin-portal .admin-topbar, #admin-portal .admin-login, #admin-portal .admin-app > :not(.admin-module), #admin-portal .admin-nav, #admin-portal .admin-module:not([data-admin-module="receipt"]), #admin-portal .admin-module[data-admin-module="receipt"] > h1, #admin-portal .admin-module[data-admin-module="receipt"] > p { display: none !important; }
+      #admin-portal .admin-shell, #admin-portal .admin-app, #admin-portal .admin-module[data-admin-module="receipt"], #admin-portal .admin-module[data-admin-module="receipt"] .admin-panel { display: block !important; width: 148mm; height: 210mm; min-height: 210mm; margin: 0; padding: 0; border: 0; border-radius: 0; }
+      #admin-portal .admin-module[data-admin-module="receipt"] > .admin-panel > h2 { display: none !important; }
+      #admin-portal .admin-receipt-settings, #admin-portal .admin-receipt-actions, #admin-portal .admin-receipt-controls { display: none !important; }
+      #admin-portal .admin-workspace { display: block !important; width: 148mm; height: 210mm; margin: 0; padding: 0; }
+      #admin-portal .admin-receipt { display: flex !important; width: 148mm; height: 210mm; min-height: 210mm; aspect-ratio: auto; justify-content: center; margin: 0; padding: 15mm 16mm !important; border: 0 !important; border-radius: 0; box-shadow: none !important; }
+      #admin-portal .admin-receipt::after { position: absolute; inset: 7mm; border: .2mm solid #C9C3B8; content: ""; pointer-events: none; }
+      #admin-portal .admin-receipt-row { margin: 7px 0; font-size: 10pt; }
+      #admin-portal .admin-receipt-rule { margin: 10px 0; }
+      #admin-portal .admin-receipt h3 { font-size: 19pt; }
+      #admin-portal .admin-receipt-total { font-size: 12pt; }
+      #admin-portal .admin-receipt-note { margin-top: 14px; font-size: 9pt; }
+      body.admin-open { overflow: visible !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      [data-sr].pending [data-sr-item], [data-sr].pending [data-sr-children] > * { opacity: 1 !important; transform: none !important; }
+      .hero-img, .hero-in > *, .lb-in, .review-in, #mobileDrawer:not(.hidden), #mobileDrawer:not(.hidden) .mobile-link { animation: none !important; }
+      html :is(button, a[href][class*="rounded"]):not(:disabled):active { scale: 1; }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-[#1B1D21] dark:bg-softblack dark:text-[#F3F4F6] transition-colors duration-300 selection:bg-sage/30 pb-20 md:pb-0">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION
+       ========================================================= -->
+  <header id="navbar" class="sticky top-0 z-40 w-full backdrop-blur-md bg-alabaster/95 dark:bg-softblack/95 border-b border-black/[0.06] dark:border-white/[0.07] transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
+      <nav class="hidden md:flex md:col-start-2 items-center gap-1.5 text-neutral-600 dark:text-neutral-300" aria-label="Navigasi utama">
+        <a href="#home" class="nav-link" data-label="Utama"><i class="ph-duotone ph-house text-[22px]" aria-hidden="true"></i><span class="sr-only">Utama</span></a>
+        <a href="#homestays" class="nav-link" data-label="Homestay"><i class="ph-duotone ph-bed text-[22px]" aria-hidden="true"></i><span class="sr-only">Homestay</span></a>
+        <a href="#facilities" class="nav-link" data-label="Kemudahan"><i class="ph-duotone ph-armchair text-[22px]" aria-hidden="true"></i><span class="sr-only">Kemudahan</span></a>
+        <a href="#reviews" class="nav-link" data-label="Ulasan"><i class="ph-duotone ph-star text-[22px]" aria-hidden="true"></i><span class="sr-only">Ulasan</span></a>
+        <a href="#pricing" class="nav-link" data-label="Harga"><i class="ph-duotone ph-tag text-[22px]" aria-hidden="true"></i><span class="sr-only">Harga</span></a>
+        <a href="#contact" hidden class="nav-link" data-label="Hubungi"><i class="ph-duotone ph-map-pin text-[22px]" aria-hidden="true"></i><span class="sr-only">Hubungi</span></a>
+      </nav>
+
+      <div class="ml-auto md:col-start-3 md:justify-self-end flex items-center gap-3">
+        <button id="themeToggle" type="button" aria-label="Tukar mod gelap" class="w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-neutral-700 dark:text-neutral-200 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+          <i id="themeIcon" class="ph ph-moon text-lg" aria-hidden="true"></i>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer" class="md:hidden w-10 h-10 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center">
+          <i id="mobileMenuIcon" class="ph ph-list text-xl" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="hidden md:hidden absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-black/[0.06] dark:border-white/[0.07] bg-alabaster dark:bg-softsurface px-4 sm:px-6 pt-2 pb-5 shadow-xl">
+      <nav class="flex flex-col divide-y divide-black/[0.06] dark:divide-white/[0.07] text-base font-medium" aria-label="Navigasi mudah alih">
+        <a href="#home" class="mobile-link flex items-center gap-3 py-3.5 hover:text-sage-deep dark:hover:text-sage"><i class="ph-duotone ph-house text-xl" aria-hidden="true"></i>Utama</a>
+        <a href="#homestays" class="mobile-link flex items-center gap-3 py-3.5 hover:text-sage-deep dark:hover:text-sage"><i class="ph-duotone ph-bed text-xl" aria-hidden="true"></i>Homestay Kami</a>
+        <a href="#facilities" class="mobile-link flex items-center gap-3 py-3.5 hover:text-sage-deep dark:hover:text-sage"><i class="ph-duotone ph-armchair text-xl" aria-hidden="true"></i>Kemudahan</a>
+        <a href="#reviews" class="mobile-link flex items-center gap-3 py-3.5 hover:text-sage-deep dark:hover:text-sage"><i class="ph-duotone ph-star text-xl" aria-hidden="true"></i>Ulasan Tetamu</a>
+        <a href="#pricing" class="mobile-link flex items-center gap-3 py-3.5 hover:text-sage-deep dark:hover:text-sage"><i class="ph-duotone ph-tag text-xl" aria-hidden="true"></i>Harga & Kalkulator</a>
+        <a href="#contact" hidden class="mobile-link flex items-center gap-3 py-3.5 hover:text-sage-deep dark:hover:text-sage"><i class="ph-duotone ph-map-pin text-xl" aria-hidden="true"></i>Lokasi & Hubungi</a>
+      </nav>
+      <div class="pt-4 border-t border-black/[0.06] dark:border-white/[0.07]">
+        <a href="#calculator" class="mobile-link block w-full py-3.5 rounded-full bg-[#1B1D21] text-white dark:bg-white dark:text-[#121315] text-center text-sm font-semibold">Kira Kos Penginapan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+  <!-- =========================================================
+       2. EDITORIAL HERO
+       ========================================================= -->
+  <section id="home" class="relative overflow-hidden pt-3 sm:pt-6 pb-10 sm:pb-14 lg:pt-8 lg:pb-16 scroll-mt-20">
+    <h1 class="sr-only">D'Family Homestay & D'Zehra Homestay, Kg Sebatu, Merlimau, Melaka</h1>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden h-[clamp(270px,85vw,400px)] sm:h-auto sm:min-h-[520px] lg:min-h-[650px] flex items-end p-4 sm:p-10 lg:p-16 shadow-lg sm:shadow-xl bg-[#2A3330]">
+        <img
+          src="assets/images/web/hero-1280.webp"
+          srcset="assets/images/web/hero-800.webp 800w, assets/images/web/hero-1280.webp 1280w, assets/images/web/hero-1920.webp 1920w"
+          sizes="(min-width: 1280px) 1216px, calc(100vw - 32px)"
+          width="1920" height="1440"
+          alt="Ruang tamu D'Zehra Homestay yang terang dengan sofa, TV pintar dan ruang makan"
+          class="hero-img absolute inset-0 w-full h-full object-cover object-[50%_60%] sm:object-center"
+          fetchpriority="high" decoding="async"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121315]/90 via-[#121315]/50 to-[#121315]/20"></div>
+
+        <div class="hero-in relative z-10 max-w-3xl text-white space-y-2.5 sm:space-y-5">
+          <div style="--i:0" class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-[#A5D6A7]"></span>
+            <span>Kg Sebatu, Merlimau, Melaka</span>
+          </div>
+
+          <!-- <h1 class="t-section">
+            Ruang yang tenang untuk masa berkualiti bersama keluarga.
+          </h1> -->
+
+          <p style="--i:1" class="t-title text-[1.25rem] min-[400px]:text-[1.375rem] sm:text-[2.125rem] text-white max-w-xl [text-wrap:balance] !leading-[1.12] sm:!leading-[1.15] tracking-[-0.01em] sm:tracking-normal">
+            Datang sebagai tetamu, pulang sebagai keluarga.
+          </p>
+        </div>
+      </div>
+
+      <!-- Trust & metrics strip -->
+      <div class="mt-8 sm:mt-10 grid grid-cols-2 xl:grid-cols-4 gap-y-7 gap-x-6" data-sr data-sr-children>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3.5">
+          <span id="statRating" class="t-stat font-data text-sage-deep dark:text-sage">5.0★</span>
+          <div>
+            <p class="text-sm font-semibold">Penilaian Tetamu</p>
+            <p id="statRatingNote" class="t-caption text-neutral-600 dark:text-neutral-400">Daripada ulasan tetamu kami</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3.5">
+          <span class="t-stat font-data text-peach-deep dark:text-peach">5+</span>
+          <div>
+            <p class="text-sm font-semibold">Tahun</p>
+            <p class="t-caption text-neutral-600 dark:text-neutral-400">Perkhidmatan penginapan homestay</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3.5">
+          <span class="t-stat font-data">2</span>
+          <div>
+            <p class="text-sm font-semibold">Homestay Pilihan</p>
+            <p class="t-caption text-neutral-600 dark:text-neutral-400">Seseuai untuk pilihan 1-2 keluarga</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3.5">
+          <span class="t-stat font-data text-slatepastel">24/7</span>
+          <div>
+            <p class="text-sm font-semibold">Daftar Masuk Kendiri</p>
+            <p class="t-caption text-neutral-600 dark:text-neutral-400">Masuk pada bila-bila masa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. HOSPITALITY PERKS
+       ========================================================= -->
+  <section id="facilities" class="py-14 sm:py-16 lg:py-20 bg-linen/70 dark:bg-softsurface/70 border-y border-black/[0.06] dark:border-white/[0.06] scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-sr>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10 mb-8 sm:mb-10">
+        <div class="max-w-2xl">
+          <span data-sr-item class="t-eyebrow inline-block text-sage-deep dark:text-sage ">Keperluan yang ada</span>
+          <h2 data-sr-item class="t-section mt-3">Keperluan lengkap untuk penginapan</h2>
+        </div>
+        <!-- <p class="text-sm text-neutral-600 dark:text-neutral-400 max-w-md">
+          Kebersihan setaraf hotel, bersama kemesraan, privasi dan ruang luas sebuah rumah sebenar di Melaka.
+        </p> -->
+      </div>
+
+      <ul data-sr-children class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 items-start" data-amenities>
+        <li class="amenity">
+          <div class="amenity-head">
+            <span class="ficon shrink-0 w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage-darkbg text-sage-deep dark:text-sage flex items-center justify-center"><i class="ph-duotone ph-wifi-high text-2xl" aria-hidden="true"></i></span>
+            <span class="min-w-0 flex-1 text-left">
+              <span class="t-item block">Wi-Fi</span>
+              <span class="t-caption block mt-0.5 text-neutral-600 dark:text-neutral-400">Akses sambungan internet</span>
+            </span>
+          </div>
+        </li>
+        <li class="amenity">
+          <div class="amenity-head">
+            <span class="ficon shrink-0 w-11 h-11 rounded-2xl bg-peach-light dark:bg-peach-darkbg text-peach-deep dark:text-peach flex items-center justify-center"><i class="ph-duotone ph-snowflake text-2xl" aria-hidden="true"></i></span>
+            <span class="min-w-0 flex-1 text-left">
+              <span class="t-item block">Penyaman Udara Penuh</span>
+              <span class="t-caption block mt-0.5 text-neutral-600 dark:text-neutral-400"> Bilik tidur & ruang tamu</span>
+            </span>
+          </div>
+        </li>
+        <li class="amenity">
+          <div class="amenity-head">
+            <span class="ficon shrink-0 w-11 h-11 rounded-2xl bg-slatepastel-light dark:bg-slatepastel-darkbg text-slatepastel flex items-center justify-center"><i class="ph-duotone ph-car-profile text-2xl" aria-hidden="true"></i></span>
+            <span class="min-w-0 flex-1 text-left">
+              <span class="t-item block">Ruang Parkir</span>
+              <span class="t-caption block mt-0.5 text-neutral-600 dark:text-neutral-400">Anjung luas & akses mudah</span>
+            </span>
+          </div>
+        </li>
+        <li class="amenity">
+          <div class="amenity-head">
+            <span class="ficon shrink-0 w-11 h-11 rounded-2xl bg-sage-light dark:bg-sage-darkbg text-sage-deep dark:text-sage flex items-center justify-center"><i class="ph-duotone ph-cooking-pot text-2xl" aria-hidden="true"></i></span>
+            <span class="min-w-0 flex-1 text-left">
+              <span class="t-item block">Dapur</span>
+              <span class="t-caption block mt-0.5 text-neutral-600 dark:text-neutral-400">Peralatan masak & dapur</span>
+            </span>
+          </div>
+        </li>
+        <li class="amenity">
+          <div class="amenity-head">
+            <span class="ficon shrink-0 w-11 h-11 rounded-2xl bg-peach-light dark:bg-peach-darkbg text-peach-deep dark:text-peach flex items-center justify-center"><i class="ph-duotone ph-television text-2xl" aria-hidden="true"></i></span>
+            <span class="min-w-0 flex-1 text-left">
+              <span class="t-item block">Smart TV & Netflix</span>
+              <span class="t-caption block mt-0.5 text-neutral-600 dark:text-neutral-400">Tontonan Smart TV & Netflix <span class="whitespace-nowrap"></span></span>
+            </span>
+          </div>
+        </li>
+        <li class="amenity">
+          <div class="amenity-head">
+            <span class="ficon shrink-0 w-11 h-11 rounded-2xl bg-slatepastel-light dark:bg-slatepastel-darkbg text-slatepastel flex items-center justify-center"><i class="ph-duotone ph-baby text-2xl" aria-hidden="true"></i></span>
+            <span class="min-w-0 flex-1 text-left">
+              <span class="t-item block">Mesra Keluarga & Kanak‑kanak</span>
+              <span class="t-caption block mt-0.5 text-neutral-600 dark:text-neutral-400">Mesin basuh, seterika, tuala & keperluan asas</span>
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. HOMESTAY SHOWCASE (single section + segmented switch)
+       ========================================================= -->
+  <section id="homestays" class="overflow-x-clip py-14 sm:py-20 lg:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col items-center text-center gap-6 sm:gap-7 mb-8 sm:mb-10 lg:mb-12" data-sr>
+        <div class="max-w-[52rem] mx-auto">
+          <span data-sr-item class="inline-block t-eyebrow text-neutral-500 dark:text-neutral-400 ">Homestay Pilihan Kami</span>
+          <h2 data-sr-item class="t-section mt-3 max-[359px]:text-[1.5rem]">Dua kediaman berbeza,<br> satu ketenangan.</h2>
+          <p data-sr-item class="text-neutral-600 dark:text-neutral-400 mt-4 text-base sm:text-lg leading-relaxed">
+            Sama ada bersama keluarga besar atau insan tersayang, nikmati ruang yang selesa untuk semua.
+          </p>
+        </div>
+
+        <!-- Segmented switch: choose which homestay to show -->
+        <div data-sr-item id="showcaseSwitch" role="tablist" aria-label="Pilih homestay" class="seg relative inline-grid grid-cols-2 p-1 rounded-full bg-linen dark:bg-softsurface border border-black/10 dark:border-white/10">
+          <span id="showcaseIndicator" aria-hidden="true" class="seg-indicator seg-sage absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full"></span>
+          <button type="button" role="tab" id="showcase-tab-dfamily" data-showcase="dfamily" aria-controls="showcasePanel" aria-selected="true" class="seg-tab relative z-10 inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 rounded-full font-bold text-[15px] sm:text-base whitespace-nowrap transition-colors text-white">
+            <i class="ph-fill ph-house-line text-lg" aria-hidden="true"></i> D'Family
+          </button>
+          <button type="button" role="tab" id="showcase-tab-dzehra" data-showcase="dzehra" aria-controls="showcasePanel" aria-selected="false" tabindex="-1" class="seg-tab relative z-10 inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 rounded-full font-bold text-[15px] sm:text-base whitespace-nowrap transition-colors text-neutral-600 dark:text-neutral-300">
+            <i class="ph-duotone ph-house text-lg" aria-hidden="true"></i> D'Zehra
+          </button>
+        </div>
+      </div>
+
+      <!-- Single showcase panel: gallery + details rendered from PROPERTIES -->
+      <div id="showcasePanel" role="tabpanel" aria-labelledby="showcase-tab-dfamily" data-sr>
+        <div id="showcaseContent" class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 xl:gap-14 items-start lg:items-stretch transition-all duration-300 ease-out">
+          <div data-sr-item id="showcase-gallery" class="lg:col-span-7 min-w-0 space-y-3 lg:flex lg:flex-col"></div>
+          <div data-sr-item id="showcase-details" class="lg:col-span-5 min-w-0 space-y-6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. GUEST REVIEWS (data: assets/reviews.json)
+       ========================================================= -->
+  <section id="reviews" class="py-14 sm:py-20 lg:py-24 border-t border-black/[0.06] dark:border-white/[0.06] scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10 mb-8 sm:mb-10" data-sr>
+        <div class="max-w-2xl">
+          <span data-sr-item class="inline-block t-eyebrow text-peach-deep dark:text-peach ">Daripada Tetamu Kami</span>
+          <h2 data-sr-item class="t-section mt-3">Maklum balas dari tetamu sebelum</h2>
+        </div>
+        <p data-sr-item class="text-sm text-neutral-600 dark:text-neutral-400 max-w-md">Maklum balas daripada tetamu kami di Google Maps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6" data-sr data-sr-children>
+        <!-- D'Family reviews -->
+        <article class="lift-card min-w-0 rounded-3xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-softsurface px-5 pt-5 pb-3 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8 lg:pb-5 flex flex-col" data-property-reviews="dfamily-homestay">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage-deep dark:bg-sage shrink-0 self-start mt-2"></span>
+                <h3 class="t-card">D'Family Homestay</h3>
+              </div>
+              <p class="t-caption text-neutral-600 dark:text-neutral-400 mt-1">Ulasan tetamu</p>
+            </div>
+            <div class="text-right">
+              <span class="t-stat font-data" data-rating>—</span>
+              <span class="block text-sm text-[#C08A2E] tracking-[2px]" data-rating-stars aria-hidden="true">☆☆☆☆☆</span>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5" data-rating-count>Memuatkan ulasan…</p>
+            </div>
+          </div>
+
+          <p class="mt-5 min-h-[252px] flex items-center justify-center text-center rounded-2xl bg-linen dark:bg-softblack px-4 py-3 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed data-[state=success]:sr-only data-[state=error]:text-peach-deep" data-review-status role="status">Memuatkan maklum balas tetamu…</p>
+
+          <div class="mt-5 flex-1" data-review-carousel hidden>
+            <div class="h-[200px]" data-review-list></div>
+            <div class="flex items-center justify-end gap-3 mt-4" data-review-controls hidden>
+              <button type="button" class="w-9 h-9 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5" data-review-prev aria-label="Ulasan sebelumnya"><i class="ph-bold ph-caret-left text-sm" aria-hidden="true"></i></button>
+              <span class="min-w-[40px] text-center font-data text-xs text-neutral-500 dark:text-neutral-400 font-medium" data-review-count></span>
+              <button type="button" class="w-9 h-9 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5" data-review-next aria-label="Ulasan seterusnya"><i class="ph-bold ph-caret-right text-sm" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-black/[0.06] dark:border-white/[0.06] text-xs">
+            <span class="inline-flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400"><i class="ph-bold ph-google-logo" aria-hidden="true"></i> Ulasan Google Maps</span>
+            <a class="inline-block py-2 font-semibold text-sage-deep dark:text-sage hover:underline" href="https://www.google.com/maps/place/D'Family+Homestay/@2.1250027,102.4595628,125m/data=!3m1!1e3!4m6!3m5!1s0x31d1c1f15a2b0213:0x1eefd4c11bfd25d1!8m2!3d2.1249313!4d102.4591326!16s%2Fg%2F11jzcyq881?entry=ttu" target="_blank" rel="noopener noreferrer">Lihat di Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- D'Zehra reviews -->
+        <article class="lift-card min-w-0 rounded-3xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-softsurface px-5 pt-5 pb-3 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8 lg:pb-5 flex flex-col" data-property-reviews="dzehra-homestay">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-peach-deep dark:bg-peach shrink-0 self-start mt-2"></span>
+                <h3 class="t-card">D'Zehra Homestay</h3>
+              </div>
+              <p class="t-caption text-neutral-600 dark:text-neutral-400 mt-1">Ulasan tetamu</p>
+            </div>
+            <div class="text-right">
+              <span class="t-stat font-data" data-rating>—</span>
+              <span class="block text-sm text-[#C08A2E] tracking-[2px]" data-rating-stars aria-hidden="true">☆☆☆☆☆</span>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5" data-rating-count>Memuatkan ulasan…</p>
+            </div>
+          </div>
+
+          <p class="mt-5 min-h-[252px] flex items-center justify-center text-center rounded-2xl bg-linen dark:bg-softblack px-4 py-3 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed data-[state=success]:sr-only data-[state=error]:text-peach-deep" data-review-status role="status">Memuatkan maklum balas tetamu…</p>
+
+          <div class="mt-5 flex-1" data-review-carousel hidden>
+            <div class="h-[200px]" data-review-list></div>
+            <div class="flex items-center justify-end gap-3 mt-4" data-review-controls hidden>
+              <button type="button" class="w-9 h-9 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5" data-review-prev aria-label="Ulasan sebelumnya"><i class="ph-bold ph-caret-left text-sm" aria-hidden="true"></i></button>
+              <span class="min-w-[40px] text-center font-data text-xs text-neutral-500 dark:text-neutral-400 font-medium" data-review-count></span>
+              <button type="button" class="w-9 h-9 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5" data-review-next aria-label="Ulasan seterusnya"><i class="ph-bold ph-caret-right text-sm" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-black/[0.06] dark:border-white/[0.06] text-xs">
+            <span class="inline-flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400"><i class="ph-bold ph-google-logo" aria-hidden="true"></i> Ulasan Google Maps</span>
+            <a class="inline-block py-2 font-semibold text-peach-deep dark:text-peach hover:underline" href="https://www.google.com/maps/place/D'Zehra+Homestay/@2.1250027,102.4595628,125m/data=!3m1!1e3!4m6!3m5!1s0x31d1c15f56d28c71:0x637c6db73ad7dae7!8m2!3d2.1247629!4d102.4591454!16s%2Fg%2F11zhmxcvxz?entry=ttu" target="_blank" rel="noopener noreferrer">Lihat di Google Maps ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. QUOTATION CALCULATOR
+       ========================================================= -->
+  <section id="pricing" class="py-14 sm:py-20 lg:py-24 bg-linen/75 dark:bg-softsurface/50 border-t border-black/[0.06] dark:border-white/[0.06] scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Interactive quotation calculator -->
+      <div id="calculator" class="scroll-mt-24" data-sr>
+        <div class="rounded-3xl bg-alabaster dark:bg-softsurface border border-black/10 dark:border-white/10 p-4 sm:p-8 lg:p-12 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+            <div class="lg:col-span-7 space-y-8">
+              <div>
+                <span data-sr-item class="inline-flex items-center gap-1.5 t-eyebrow text-sage-deep dark:text-sage"><i class="ph-duotone ph-sparkle" aria-hidden="true"></i> Anggaran Sebut Harga</span>
+                <h3 data-sr-item class="t-title mt-2">Rancang penginapan anda</h3>
+              </div>
+
+              <!-- Step 1 -->
+              <fieldset data-sr-item class="space-y-3">
+                <legend class="t-label text-neutral-500 dark:text-neutral-400 ">1. Pilih Homestay Anda</legend>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <button type="button" id="select-dfamily" data-calc-property="dfamily" aria-pressed="true" class="text-left p-4 rounded-2xl border-2 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="t-option">D'Family Homestay</span>
+                      <span class="font-data text-xs font-semibold px-2 py-0.5 rounded-full bg-sage-light dark:bg-sage-darkbg text-sage-deep dark:text-sage whitespace-nowrap"><span data-price="dfamily:rate">RM 160</span>/mlm</span>
+                    </div>
+                    <p class="t-caption text-neutral-600 dark:text-neutral-400 mt-1">4 Bilik Tidur • Sehingga 14 Tetamu</p>
+                  </button>
+                  <button type="button" id="select-dzehra" data-calc-property="dzehra" aria-pressed="false" class="text-left p-4 rounded-2xl border-2 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="t-option">D'Zehra Homestay</span>
+                      <span class="font-data text-xs font-semibold px-2 py-0.5 rounded-full bg-peach-light dark:bg-peach-darkbg text-peach-deep dark:text-peach whitespace-nowrap"><span data-price="dzehra:rate">RM 140</span>/mlm</span>
+                    </div>
+                    <p class="t-caption text-neutral-600 dark:text-neutral-400 mt-1">3 Bilik Tidur • Sehingga 8 Tetamu</p>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- Step 2 -->
+              <div data-sr-item class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <label for="nightsRange" class="t-label text-neutral-500 dark:text-neutral-400 ">2. Tempoh Penginapan</label>
+                  <span id="durationLabel" class="font-data text-[13px] sm:text-sm font-semibold text-sage-deep dark:text-sage" aria-live="polite">2 Malam (Jimat RM 20)</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" data-calc-nights="1" id="pill-1" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap">1 Malam</span><span class="block text-xs opacity-80 whitespace-nowrap">Harga biasa</span></button>
+                  <button type="button" data-calc-nights="2" id="pill-2" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap">2 Malam</span><span id="pill-save-2" class="block text-xs opacity-80 whitespace-nowrap">Jimat RM 20</span></button>
+                  <button type="button" data-calc-nights="3" id="pill-3" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap">3 Malam</span><span id="pill-save-3" class="block text-xs opacity-80 whitespace-nowrap">Jimat RM 30</span></button>
+                </div>
+                <div>
+                  <div class="flex items-center gap-4 pt-9">
+                    <button type="button" data-adjust-nights="-1" aria-label="Kurangkan malam" class="w-9 h-9 shrink-0 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5"><i class="ph-bold ph-minus text-xs" aria-hidden="true"></i></button>
+                    <div class="relative flex-1 flex items-center">
+                      <input id="nightsRange" type="range" min="1" max="14" value="2" class="w-full" aria-valuetext="2 malam" />
+                      <output id="nightsBubble" for="nightsRange" class="range-bubble" aria-hidden="true" style="left: 11px">2 malam</output>
+                    </div>
+                    <button type="button" data-adjust-nights="1" aria-label="Tambah malam" class="w-9 h-9 shrink-0 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5"><i class="ph-bold ph-plus text-xs" aria-hidden="true"></i></button>
+                  </div>
+                  <div class="flex justify-between text-xs text-neutral-500 dark:text-neutral-400 mt-1.5 px-1">
+                    <span>1 Malam</span>
+                    <span class="hidden sm:inline">Lebih lama, lebih jimat</span>
+                    <span>Maks. 14 Malam</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live quotation receipt -->
+            <div data-sr-item class="lg:col-span-5">
+              <div class="rounded-3xl bg-[#16181B] text-white p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-xl relative overflow-hidden" aria-live="polite">
+                <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-sage/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative !mt-0 flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between sm:gap-3 border-b border-white/10 pb-5">
+                  <div class="min-w-0">
+                    <span class="t-label text-neutral-400">Ringkasan Anggaran Penginapan</span>
+                    <h4 id="summaryPropName" class="t-card mt-1">D'Family Homestay</h4>
+                    <p id="summaryMeta" class="text-xs text-neutral-400 mt-0.5">2 Malam</p>
+                  </div>
+                  <span id="discountBadge" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-sage/25 text-[#A9CFC5] text-xs font-semibold text-center">Jimat RM 20</span>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                  <div class="flex justify-between gap-4 text-neutral-300"><span id="baseCalcLine">RM 160 × 2 malam</span><span id="subtotalAmount" class="font-data font-medium whitespace-nowrap">RM 320</span></div>
+                  <div id="discountRow" class="flex justify-between gap-4 text-[#A9CFC5]"><span id="discountLabel">Harga Pakej 2 Malam</span><span id="discountAmount" class="font-data font-medium whitespace-nowrap">- RM 20</span></div>
+                </div>
+
+                <div class="border-t border-white/10 pt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+                  <div>
+                    <span class="t-label text-neutral-400 block">Anggaran Jumlah</span>
+                    <span id="avgPerNightNote" class="text-xs text-neutral-400">Purata RM 150 / malam</span>
+                  </div>
+                  <span aria-hidden="true" id="finalTotalAmount" class="t-stat font-data whitespace-nowrap">RM 300</span><span id="finalTotalSr" class="sr-only">RM 300</span>
+                </div>
+
+                <div class="rounded-xl bg-white/[0.05] p-3.5 text-xs text-neutral-300 flex items-start gap-2.5">
+                  <i class="ph-duotone ph-shield-check text-lg text-[#A9CFC5] shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>Termasuk semua utiliti & Wi-Fi. Deposit keselamatan (<strong id="depositNote" class="font-data">RM 150</strong>) dikutip semasa daftar masuk dan dipulangkan sepenuhnya pada hari daftar keluar.</span>
+                </div>
+
+                <button type="button" id="sendQuoteBtn" class="lift w-full py-4 px-2 sm:px-6 rounded-full bg-[#E3ECE6] hover:bg-white text-[#121315] font-semibold text-[13px] min-[360px]:text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 sm:gap-2.5 transition-all shadow-md">
+                  <i class="ph-fill ph-whatsapp-logo text-xl text-[#1F513F]" aria-hidden="true"></i>
+                  <span>Hantar<span class="hidden sm:inline lg:hidden xl:inline"> Sebut Harga</span> melalui WhatsApp</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. LOCATION, LANDMARKS & CONTACT
+       ========================================================= -->
+  <!-- TEMPORARILY HIDDEN: remove the "hidden" attribute to show this section again -->
+  <section id="contact" hidden class="py-14 sm:py-20 lg:py-24 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start" data-sr data-sr-children>
+
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="t-eyebrow text-neutral-500 dark:text-neutral-400 ">Lokasi & Hubungan</span>
+            <h2 class="t-section mt-3">Kg Sebatu, Merlimau, Melaka</h2>
+            <p class="text-neutral-600 dark:text-neutral-400 mt-3 text-sm sm:text-base leading-relaxed">
+              Kedua-dua homestay terletak berdekatan antara satu sama lain di Kg Sebatu, Merlimau, Melaka, dalam suasana kampung yang tenang.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-black/10 dark:border-white/10 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400 block">Talian Tuan Rumah / WhatsApp</span>
+                <a href="tel:+60124889920" class="font-medium hover:underline">+60 12-488 9920</a>
+              </div>
+              <div>
+                <span class="text-xs text-neutral-500 dark:text-neutral-400 block">Pertanyaan E-mel</span>
+                <a href="mailto:hello@dstaypenang.my" class="font-medium hover:underline">hello@dstaypenang.my</a>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a href="https://wa.me/60124889920" data-wa="Salam, saya ingin bertanya tentang D'Family Homestay." target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-3 px-4 rounded-full bg-sage-light dark:bg-sage-darkbg text-sage-deep dark:text-sage text-xs font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                <i class="ph-fill ph-whatsapp-logo text-base" aria-hidden="true"></i><span>WhatsApp D'Family</span>
+              </a>
+              <a href="https://wa.me/60124889920" data-wa="Salam, saya ingin bertanya tentang D'Zehra Homestay." target="_blank" rel="noopener noreferrer"
+                 class="flex-1 py-3 px-4 rounded-full bg-peach-light dark:bg-peach-darkbg text-peach-deep dark:text-peach text-xs font-semibold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                <i class="ph-fill ph-whatsapp-logo text-base" aria-hidden="true"></i><span>WhatsApp D'Zehra</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex p-1 rounded-full bg-linen dark:bg-softsurface border border-black/10 dark:border-white/10" role="tablist" aria-label="Pilih peta homestay">
+              <button type="button" id="map-tab-dfamily" data-map="dfamily" role="tab" aria-selected="true" aria-controls="homestayMapFrame" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#1B1D21] text-white dark:bg-white dark:text-[#121315]">Peta D'Family Homestay</button>
+              <button type="button" id="map-tab-dzehra" data-map="dzehra" role="tab" aria-selected="false" aria-controls="homestayMapFrame" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-neutral-600 dark:text-neutral-300">Peta D'Zehra Homestay</button>
+            </div>
+            <span id="mapAddressLabel" class="text-xs text-neutral-500 dark:text-neutral-400">
+              <i class="ph-fill ph-map-pin text-sage-deep dark:text-sage" aria-hidden="true"></i> Kg Sebatu, Merlimau, Melaka
+            </span>
+          </div>
+          <div class="rounded-3xl overflow-hidden border border-black/10 dark:border-white/10 h-[380px] sm:h-[440px] bg-linen dark:bg-softsurface shadow-sm">
+            <iframe
+              id="homestayMapFrame"
+              title="Peta lokasi D'Family Homestay"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=102.4491%2C2.1169%2C102.4691%2C2.1329&amp;layer=mapnik&amp;marker=2.1249313%2C102.4591326"
+              class="w-full h-full border-0 dark:opacity-90"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+       ========================================================= -->
+  <!-- TEMPORARILY HIDDEN: remove the "hidden" attribute to show the footer again -->
+  <footer hidden class="border-t border-black/10 dark:border-white/10 py-14 bg-linen/50 dark:bg-softsurface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-black/10 dark:border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-sage-light dark:bg-sage-darkbg flex items-center justify-center text-sage-deep dark:text-sage"><i class="ph-duotone ph-house-line text-lg" aria-hidden="true"></i></div>
+            <span class="t-option">D'Stay Collection</span>
+          </div>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 max-w-sm leading-relaxed">
+            Homestay keluarga yang selesa dan minimalis di Kg Sebatu, Merlimau, Melaka. Dihoskan dengan teliti untuk malam yang tenang dan perhimpunan yang mudah.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h4 class="t-label text-neutral-500 dark:text-neutral-400">Terokai</h4>
+          <ul class="space-y-2 text-neutral-600 dark:text-neutral-300">
+            <li><a href="#homestays" data-show-property="dfamily" class="hover:underline">D'Family Homestay</a></li>
+            <li><a href="#homestays" data-show-property="dzehra" class="hover:underline">D'Zehra Homestay</a></li>
+            <li><a href="#facilities" class="hover:underline">Kemudahan & Kelebihan</a></li>
+            <li><a href="#reviews" class="hover:underline">Ulasan Tetamu</a></li>
+            <li><a href="#calculator" class="hover:underline">Kalkulator Sebut Harga</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <h4 class="t-label text-neutral-500 dark:text-neutral-400">Polisi Rumah</h4>
+          <ul class="space-y-2 text-neutral-600 dark:text-neutral-300">
+            <li class="flex justify-between gap-4"><span>Waktu Daftar Masuk</span><span class="font-medium text-right">Dari 3:00 petang (Daftar Masuk Kendiri)</span></li>
+            <li class="flex justify-between gap-4"><span>Waktu Daftar Keluar</span><span class="font-medium text-right">Sebelum 12:00 tengah hari</span></li>
+            <li class="flex justify-between gap-4"><span>Persekitaran</span><span class="font-medium text-right">Dilarang Merokok di Dalam • Mesra Muslim</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+        <p>© <span id="footerYear">2026</span> D'Family Homestay & D'Zehra Homestay. Kg Sebatu, Merlimau, Melaka, Malaysia.</p>
+        <div class="flex items-center gap-4">
+          <p>Jaminan Kadar Tempahan Terus • Tiada Yuran Platform</p>
+          <button type="button" data-admin-open class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-black/10 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/5 font-medium" aria-label="Buka log masuk admin hos">
+            <i class="ph ph-lock-simple" aria-hidden="true"></i> Log Masuk Hos
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky quick-action bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-alabaster/95 dark:bg-softsurface/95 backdrop-blur-md border-t border-black/10 dark:border-white/10 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center gap-2.5">
+    <a href="#calculator" class="flex-1 h-11 px-3 whitespace-nowrap rounded-full bg-[#1B1D21] dark:bg-white text-white dark:text-[#121315] text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
+      <i class="ph-bold ph-calculator text-base" aria-hidden="true"></i><span>Sebut Harga</span>
+    </a>
+    <a href="https://wa.me/60124889920" data-wa="Salam, saya ingin bertanya tentang D'Family atau D'Zehra Homestay." target="_blank" rel="noopener noreferrer"
+       class="flex-1 h-11 px-3 whitespace-nowrap rounded-full bg-[#1F513F] text-white text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
+      <i class="ph-fill ph-whatsapp-logo text-base" aria-hidden="true"></i><span>WhatsApp Hos</span>
+    </a>
+  </div>
+
+  <!-- =========================================================
+       FULLSCREEN PHOTO LIGHTBOX
+       ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-[#0B0C0D] flex-col justify-between p-4 sm:p-8 text-white" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="flex items-center justify-between gap-4 max-w-6xl w-full mx-auto">
+      <div class="min-w-0">
+        <span id="lightboxTitle" class="t-option block">D'Zehra Homestay</span>
+        <span id="lightboxCaption" class="t-caption text-neutral-300 block mt-0.5 leading-snug"></span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <span id="lightboxCount" class="font-data text-sm font-medium text-neutral-300">1 / 5</span>
+        <button type="button" id="lightboxClose" aria-label="Tutup pratonton foto" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+          <i class="ph-bold ph-x text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="lightboxStage" class="relative flex-1 flex items-center justify-center my-4 max-w-6xl w-full mx-auto touch-pan-y">
+      <button type="button" id="lightboxPrev" aria-label="Foto sebelumnya" class="absolute left-2 sm:left-4 z-10 w-11 h-11 rounded-full bg-black/60 hover:bg-black/85 border border-white/15 flex items-center justify-center transition-colors">
+        <i class="ph-bold ph-caret-left text-xl" aria-hidden="true"></i>
+      </button>
+      <img id="lightboxImg" alt="" class="max-h-[75vh] max-w-full rounded-2xl object-contain shadow-2xl select-none" draggable="false" />
+      <button type="button" id="lightboxNext" aria-label="Foto seterusnya" class="absolute right-2 sm:right-4 z-10 w-11 h-11 rounded-full bg-black/60 hover:bg-black/85 border border-white/15 flex items-center justify-center transition-colors">
+        <i class="ph-bold ph-caret-right text-xl" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="text-center text-xs text-neutral-400"><span class="sm:hidden">Leret untuk melihat foto seterusnya</span><span class="hidden sm:inline">Guna kekunci anak panah atau tekan butang untuk melihat foto</span></div>
+  </div>
+
+  <!-- =========================================================
+       HOST ADMIN PORTAL (local demo — see assets/ADMIN-DEMO.md)
+       ========================================================= -->
+  <section class="admin-portal" id="admin-portal" aria-label="Portal admin hos (demo)" aria-hidden="true" hidden>
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <span class="admin-brand"><span class="admin-brand-icon"><i class="ph-duotone ph-house-line" aria-hidden="true"></i></span> Portal Hos D'Stay <span class="admin-demo-badge">Demo</span></span>
+        <button class="admin-plain-button" type="button" data-admin-close>Tutup portal</button>
+      </header>
+
+      <form class="admin-login" id="admin-login">
+        <h1>Log masuk hos</h1>
+        <p>Masukkan passcode untuk membuka dashboard demo.</p>
+        <p class="admin-warning">Demo sahaja: passcode ditanam dalam kod laman dan bukan perlindungan sebenar. Jangan simpan maklumat tetamu sebenar atau guna di laman awam.</p>
+        <div class="admin-field">
+          <label for="admin-passcode">Passcode demo</label>
+          <input id="admin-passcode" name="passcode" type="password" inputmode="numeric" autocomplete="current-password" required>
+        </div>
+        <button class="admin-btn" type="submit">Masuk ke dashboard</button>
+        <p class="admin-message" id="admin-login-message" role="status"></p>
+      </form>
+
+      <div class="admin-app" id="admin-app" hidden>
+        <p class="admin-intro">Rekod dan analitik demo ini disimpan dalam pelayar semasa sahaja.</p>
+        <p class="admin-warning" id="admin-storage-notice">Data tersimpan pada peranti ini sahaja dan boleh dipadam apabila data pelayar dibersihkan. Bukan pangkalan data sandaran.</p>
+        <nav class="admin-nav" aria-label="Navigasi admin" role="tablist">
+          <button class="admin-nav-button" id="admin-tab-dashboard" type="button" role="tab" aria-selected="true" aria-controls="admin-module-dashboard" data-admin-tab="dashboard">Dashboard Analitik</button>
+          <button class="admin-nav-button" id="admin-tab-receipt" type="button" role="tab" aria-selected="false" aria-controls="admin-module-receipt" data-admin-tab="receipt" tabindex="-1">E-Receipt PDF Generator</button>
+        </nav>
+
+        <section class="admin-module" id="admin-module-dashboard" data-admin-module="dashboard" role="tabpanel" aria-labelledby="admin-tab-dashboard">
+          <div class="admin-dashboard">
+            <section class="admin-panel" aria-labelledby="admin-analytics-title">
+              <h2 id="admin-analytics-title">Analitik bulanan</h2>
+              <div class="admin-field admin-month-field">
+                <label for="admin-analytics-month">Bulan laporan</label>
+                <input id="admin-analytics-month" type="month">
+              </div>
+              <div class="admin-metrics">
+                <div class="admin-metric"><span class="admin-metric-label">Hasil bulan ini</span><strong class="admin-metric-value" id="admin-month-revenue">RM 0.00</strong></div>
+                <div class="admin-metric"><span class="admin-metric-label">Kadar penghunian</span><strong class="admin-metric-value" id="admin-occupancy">0%</strong></div>
+                <div class="admin-metric"><span class="admin-metric-label">Tempahan bermalam</span><strong class="admin-metric-value" id="admin-booking-count">0</strong></div>
+              </div>
+              <div class="admin-chart" id="admin-revenue-chart" role="img" aria-label="Hasil bulanan untuk enam bulan"></div>
+              <p class="admin-hint">Hasil diagihkan mengikut malam penginapan; kadar penghunian ialah malam ditempah berbanding 2 unit × hari dalam bulan.</p>
+            </section>
+            <aside class="admin-panel" aria-labelledby="admin-advice-title">
+              <h2 id="admin-advice-title">Cadangan berdasarkan data</h2>
+              <div class="admin-recommendation" id="admin-recommendation" role="status">Tambah rekod tempahan untuk melihat cadangan.</div>
+            </aside>
+          </div>
+
+          <div class="admin-workspace">
+            <section class="admin-panel" aria-labelledby="admin-booking-title">
+              <h2 id="admin-booking-title">Urus tempahan</h2>
+              <form class="admin-form" id="admin-booking-form">
+                <div class="admin-form-grid">
+                  <div class="admin-field"><label for="admin-customer">Nama tetamu</label><input id="admin-customer" name="customer" type="text" maxlength="100" required></div>
+                  <div class="admin-field"><label for="admin-phone">Telefon (pilihan)</label><input id="admin-phone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+                  <div class="admin-field admin-field-wide">
+                    <label for="admin-property">Homestay</label>
+                    <select id="admin-property" name="property" required>
+                      <option value="D'Family Homestay">D'Family Homestay</option>
+                      <option value="D'Zehra Homestay">D'Zehra Homestay</option>
+                    </select>
+                  </div>
+                  <div class="admin-field"><label for="admin-checkin">Tarikh daftar masuk</label><input id="admin-checkin" name="checkin" type="date" required></div>
+                  <div class="admin-field"><label for="admin-checkout">Tarikh daftar keluar</label><input id="admin-checkout" name="checkout" type="date" required></div>
+                  <div class="admin-field"><label for="admin-guests">Jumlah tetamu</label><input id="admin-guests" name="guests" type="number" min="1" max="30" required></div>
+                  <div class="admin-field"><label for="admin-amount">Jumlah (RM)</label><input id="admin-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+                </div>
+                <p class="admin-hint" id="admin-amount-hint">Tip: pilih homestay dan tarikh untuk mengisi jumlah secara automatik mengikut kadar laman web.</p>
+                <button class="admin-btn" type="submit">Simpan tempahan</button>
+                <p class="admin-message" id="admin-booking-message" role="status"></p>
+              </form>
+            </section>
+            <section class="admin-panel" aria-labelledby="admin-records-title">
+              <h2 id="admin-records-title">Rekod tempahan</h2>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Tetamu</th><th>Homestay / tarikh</th><th>Jumlah</th><th>Tindakan</th></tr></thead>
+                  <tbody id="admin-bookings"></tbody>
+                </table>
+                <p class="admin-empty" id="admin-empty-bookings">Belum ada rekod tempahan demo.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="admin-module" id="admin-module-receipt" data-admin-module="receipt" role="tabpanel" aria-labelledby="admin-tab-receipt" hidden>
+          <h1>E-Receipt PDF Generator</h1>
+          <p class="admin-intro">Isi butiran resit secara manual, atau tekan butang Resit pada rekod tempahan. Pratonton dikemas kini terus, kemudian cetak atau simpan sebagai PDF.</p>
+          <section class="admin-panel" aria-labelledby="admin-receipt-title">
+            <h2 id="admin-receipt-title">Butiran dan pratonton resit</h2>
+            <div class="admin-workspace">
+              <div class="admin-receipt-controls">
+                <form id="admin-receipt-form">
+                  <div class="admin-form-grid">
+                    <div class="admin-field"><label for="receipt-input-number">Nombor resit</label><input id="receipt-input-number" name="receiptNumber" type="text" maxlength="40" required></div>
+                    <div class="admin-field"><label for="receipt-input-date">Tarikh resit</label><input id="receipt-input-date" name="receiptDate" type="date" required></div>
+                    <div class="admin-field"><label for="receipt-input-customer">Nama tetamu</label><input id="receipt-input-customer" name="customer" type="text" maxlength="100" required></div>
+                    <div class="admin-field"><label for="receipt-input-phone">Telefon tetamu</label><input id="receipt-input-phone" name="phone" type="tel" maxlength="30"></div>
+                    <div class="admin-field admin-field-wide">
+                      <label for="receipt-input-property">Homestay</label>
+                      <select id="receipt-input-property" name="property" required>
+                        <option value="">Pilih homestay</option>
+                        <option value="D'Family Homestay">D'Family Homestay</option>
+                        <option value="D'Zehra Homestay">D'Zehra Homestay</option>
+                      </select>
+                    </div>
+                    <div class="admin-field"><label for="receipt-input-checkin">Tarikh daftar masuk</label><input id="receipt-input-checkin" name="checkin" type="date" required></div>
+                    <div class="admin-field"><label for="receipt-input-checkout">Tarikh daftar keluar</label><input id="receipt-input-checkout" name="checkout" type="date" required></div>
+                    <div class="admin-field"><label for="receipt-input-amount">Jumlah (RM)</label><input id="receipt-input-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+                  </div>
+                  <div class="admin-receipt-settings">
+                    <h3>Butiran perniagaan</h3>
+                    <div class="admin-field"><label for="admin-business-name">Nama perniagaan pada resit</label><input id="admin-business-name" type="text" maxlength="100"></div>
+                    <div class="admin-field"><label for="admin-business-contact">Telefon / e-mel perniagaan</label><input id="admin-business-contact" type="text" maxlength="100" placeholder="Maklumat hubungan"></div>
+                    <div class="admin-field"><label for="admin-receipt-note">Nota kaki resit</label><textarea id="admin-receipt-note" maxlength="300"></textarea></div>
+                  </div>
+                  <div class="admin-receipt-actions" style="text-align:left">
+                    <button class="admin-btn admin-btn-secondary" id="admin-preview-receipt" type="button">Kemas kini pratonton</button>
+                    <p class="admin-message" id="admin-receipt-message" role="status">Pratonton dikemas kini semasa anda mengisi borang.</p>
+                  </div>
+                </form>
+              </div>
+              <div>
+                <div class="admin-receipt" id="admin-receipt-preview" aria-label="Pratonton resit">
+                  <p class="admin-receipt-kicker">RESIT PENGINAPAN</p>
+                  <h3 id="receipt-business-name">D'Family & D'Zehra Homestay</h3>
+                  <p class="admin-receipt-meta" id="receipt-business-contact"></p>
+                  <hr class="admin-receipt-rule">
+                  <div class="admin-receipt-row"><span>No. resit</span><strong id="receipt-number">—</strong></div>
+                  <div class="admin-receipt-row"><span>Tarikh resit</span><strong id="receipt-date">—</strong></div>
+                  <div class="admin-receipt-row"><span>Tetamu</span><strong id="receipt-customer">—</strong></div>
+                  <div class="admin-receipt-row"><span>Telefon</span><strong id="receipt-phone">—</strong></div>
+                  <div class="admin-receipt-row"><span>Homestay</span><strong id="receipt-property">—</strong></div>
+                  <div class="admin-receipt-row"><span>Daftar masuk</span><strong id="receipt-checkin">—</strong></div>
+                  <div class="admin-receipt-row"><span>Daftar keluar</span><strong id="receipt-checkout">—</strong></div>
+                  <div class="admin-receipt-row"><span>Bilangan malam</span><strong id="receipt-nights">—</strong></div>
+                  <hr class="admin-receipt-rule">
+                  <div class="admin-receipt-row admin-receipt-total"><span>Jumlah dibayar</span><strong id="receipt-amount">RM 0.00</strong></div>
+                  <p class="admin-receipt-note" id="receipt-note"></p>
+                </div>
+                <div class="admin-receipt-actions">
+                  <button class="admin-btn" id="admin-print-receipt" type="button" disabled>Pratonton / cetak PDF</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 0. SITE DATA — edit business details, rates & photos here
+    // ---------------------------------------------------------
+    const WHATSAPP_NUMBER = "60124889920";
+    const REVIEW_DATA_URL = "assets/reviews.json";
+    const REVIEW_AUTOPLAY_INTERVAL = 6500;
+    const ADMIN_DEMO_PASSCODE = "1111";
+    const ADMIN_STORAGE_KEY = "homestay-admin-demo-v1";
+    const IMG = "assets/images/";
+    // Web-sized photos made from the originals: assets/images/web/<name>-320|800|1600.webp
+    const webPhoto = (name, caption) => ({
+      url: `${IMG}web/${name}-1600.webp`,
+      srcset: `${IMG}web/${name}-800.webp 800w, ${IMG}web/${name}-1600.webp 1600w`,
+      thumb: `${IMG}web/${name}-320.webp`,
+      caption
+    });
+    const GALLERY_SIZES = "(min-width: 1024px) 58vw, calc(100vw - 32px)";
+
+    // Package pricing — edit `packages` and `extraNight` in PROPERTIES below.
+    // packages[0] = 1 night, packages[1] = 2 nights, ...; each night after the
+    // last package costs `extraNight`.
+    function packageTotal(prop, nights) {
+      const list = prop.packages;
+      if (nights <= list.length) return list[nights - 1];
+      return list[list.length - 1] + prop.extraNight * (nights - list.length);
+    }
+
+    const PROPERTIES = {
+      dfamily: {
+        name: "D'Family Homestay",
+        rate: 160,
+        packages: [160, 300, 450], // 1, 2, 3 nights
+        extraNight: 150,           // each night after 3 → 4 nights = RM600
+        maxGuests: 14,
+        deposit: 150,
+        theme: "sage",
+        badge: "D'Family Homestay",
+        shortName: "D'Family",
+        eyebrow: "Kediaman Keluarga yang Selesa",
+        specs: [
+          ["Muatan Tetamu", "Sesuai untuk 1-2 keluarga"],
+          ["Bilik & Katil", "2 Bilik Tidur • 2 Katil Queen"],
+          ["Bilik Air", "1 Tandas, 1 Bilik Air"],
+          ["Parkir", "Terbuka (2-3 Kereta)"],
+        ],
+        amenities: [
+          ["ph-television", "Smart TV + Netflix"],
+          ["ph-snowflake", "3 Unit Penyaman Udara"],
+          ["ph-washing-machine", "Mesin Basuh & Set Seterika"],
+          ["ph-fork-knife", "Meja Makan 6 Tempat Duduk"]
+        ],
+        address: "Kg Sebatu, Merlimau, Melaka",
+        mapUrl: "https://www.openstreetmap.org/export/embed.html?bbox=102.4491%2C2.1169%2C102.4691%2C2.1329&layer=mapnik&marker=2.1249313%2C102.4591326",
+        photos: [
+          webPhoto("dfamily-ruang-tamu", "Ruang tamu dengan sofa, TV & permaidani"),
+          webPhoto("dfamily-dapur", "Dapur dengan dapur gas, peti sejuk, periuk nasi & mesin basuh"),
+          webPhoto("dfamily-ruang-makan", "Ruang makan dengan meja makan keluarga"),
+          webPhoto("dfamily-ruang-makan-2", "Ruang makan bersambung ke ruang tamu"),
+          webPhoto("dfamily-bilik-1", "Bilik tidur katil queen berhawa dingin"),
+          webPhoto("dfamily-bilik-2", "Bilik tidur katil queen dengan almari pakaian"),
+          webPhoto("dfamily-luar-rumah", "Bahagian luar rumah & anjung")
+        ]
+      },
+      dzehra: {
+        name: "D'Zehra Homestay",
+        rate: 140,
+        packages: [140, 280, 400], // 1, 2, 3 nights
+        extraNight: 120,           // each night after 3 → 4 nights = RM520
+        maxGuests: 8,
+        deposit: 100,
+        theme: "peach",
+        badge: "D'Zehra Homestay",
+        shortName: "D'Zehra",
+        eyebrow: "Tiny house untuk Keluarga Kecil",
+        specs: [
+          ["Muatan Tetamu", "Sesuai untuk 1 keluarga"],
+          ["Bilik & Katil", "2 Bilik Tidur • 1 Katil Queen + 2 Katil Single"],
+          ["Bilik Air", "1 Bilik Air"],
+          ["Parkir", "Terbuka (2-3 Kereta)"],
+        ],
+        amenities: [
+          ["ph-television", "Smart TV + Netflix"],
+          ["ph-snowflake", "2 Penyaman Udara"],
+          ["ph-washing-machine", "Set Seterika"],
+          ["ph-fork-knife", "Meja Makan 4 Tempat Duduk"]
+        ],
+        address: "Kg Sebatu, Merlimau, Melaka",
+        mapUrl: "https://www.openstreetmap.org/export/embed.html?bbox=102.4491%2C2.1168%2C102.4691%2C2.1328&layer=mapnik&marker=2.1247629%2C102.4591454",
+        photos: [
+          webPhoto("dzehra-ruang-tamu", "Ruang tamu dengan TV pintar, sofa & sudut makan"),
+          webPhoto("dzehra-ruang-makan", "Ruang tamu & ruang makan terbuka berhampiran pintu utama"),
+          webPhoto("dzehra-dapur", "Dapur dengan dapur gas, cerek & peralatan memasak"),
+          webPhoto("dzehra-bilik-queen", "Bilik tidur katil queen berhawa dingin dengan tilam tambahan"),
+          webPhoto("dzehra-bilik-bujang", "Bilik tidur berhawa dingin dengan dua katil bujang")
+        ]
+      }
+    };
+    const HOMESTAY_NAMES = Object.values(PROPERTIES).map((p) => p.name);
+
+    const THEME_CLASSES = {
+      sage: {
+        badge: "bg-sage-light/95 text-sage-deep",
+        panel: "from-sage-light to-linen dark:from-sage-darkbg dark:to-softsurface",
+        icon: "text-sage-deep dark:text-sage",
+        button: "bg-[#1F513F] hover:bg-[#184031] text-white",
+        chip: "bg-sage-light dark:bg-sage-darkbg text-sage-deep dark:text-sage",
+        strip: "bg-sage-light/55 dark:bg-sage-darkbg/70 border-sage/20",
+        ring: "ring-sage/50",
+        indicator: "seg-sage"
+      },
+      peach: {
+        badge: "bg-peach-light/95 text-peach-deep",
+        panel: "from-peach-light to-linen dark:from-peach-darkbg dark:to-softsurface",
+        icon: "text-peach-deep dark:text-peach",
+        button: "bg-[#1B1D21] text-white dark:bg-white dark:text-[#121315]",
+        chip: "bg-peach-light dark:bg-peach-darkbg text-peach-deep dark:text-peach",
+        strip: "bg-peach-light/60 dark:bg-peach-darkbg/70 border-peach/25",
+        ring: "ring-peach/50",
+        indicator: "seg-peach"
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 1. HELPERS
+    // ---------------------------------------------------------
+    const $ = (id) => document.getElementById(id);
+    const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Restart a one-off CSS animation on an element
+    function replayAnimation(element, className) {
+      if (!element) return;
+      element.classList.remove(className);
+      void element.offsetWidth;
+      element.classList.add(className);
+    }
+
+    // Directional slide for content swaps (Web Animations; skipped for reduced motion)
+    const canAnimate = () => !reducedMotion() && typeof Element.prototype.animate === "function";
+    function slideIn(element, dir, { distance = 24, duration = 450, delay = 0, from = 0 } = {}) {
+      if (!element || !canAnimate()) return null;
+      return element.animate(
+        [{ opacity: from, transform: `translate3d(${dir * distance}px, 0, 0)` }, { opacity: 1, transform: "none" }],
+        { duration, delay, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }
+      );
+    }
+
+    // Count a price smoothly from its old value to the new one
+    const countState = new WeakMap();
+    function animateAmount(element, to) {
+      const state = countState.get(element) || {};
+      cancelAnimationFrame(state.frame);
+      clearTimeout(state.finish);
+      const from = state.value;
+      countState.set(element, { value: to });
+      if (from === undefined || from === to || reducedMotion() || document.hidden) { element.textContent = formatRM(to); return; }
+      const start = performance.now();
+      const finish = countState.get(element).finish = setTimeout(() => { cancelAnimationFrame(countState.get(element).frame); element.textContent = formatRM(to); }, 520);
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / 450);
+        element.textContent = formatRM(Math.round(from + (to - from) * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) countState.get(element).frame = requestAnimationFrame(step);
+        else clearTimeout(finish);
+      };
+      countState.get(element).frame = requestAnimationFrame(step);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function waLink(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text.replace(/\u00a0/g, " "))}`;
+    }
+
+    function formatRM(amount) {
+      const whole = Math.abs(amount - Math.round(amount)) < 0.005;
+      return "RM\u00a0" + amount.toLocaleString("en-MY", {
+        minimumFractionDigits: whole ? 0 : 2,
+        maximumFractionDigits: whole ? 0 : 2
+      });
+    }
+
+    function localDateString(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatBookingDate(value) {
+      const [year, month, day] = value.split("-");
+      return `${day}/${month}/${year}`;
+    }
+
+    // Single source of truth for every price on the page
+    function quote(propKey, nights) {
+      const prop = PROPERTIES[propKey];
+      const subtotal = prop.rate * nights;
+      const total = packageTotal(prop, nights);
+      return { prop, subtotal, total, discount: Math.max(0, subtotal - total), avg: total / nights };
+    }
+
+    function renderPrices() {
+      document.querySelectorAll("[data-price]").forEach((el) => {
+        const [key, kind, n] = el.dataset.price.split(":");
+        const prop = PROPERTIES[key];
+        if (!prop) return;
+        const nights = Number(n) || 1;
+        const q = quote(key, nights);
+        const values = {
+          rate: formatRM(prop.rate),
+          total: formatRM(q.total),
+          subtotal: formatRM(q.subtotal),
+          avg: formatRM(q.avg),
+          perguest: formatRM(Math.round(quote(key, 3).total / 3 / prop.maxGuests)),
+          deposit: formatRM(prop.deposit),
+          save: q.discount ? `Jimat ${formatRM(q.discount)}` : "Harga biasa"
+        };
+        if (values[kind]) el.textContent = values[kind];
+      });
+    }
+
+    function initWhatsAppLinks() {
+      document.querySelectorAll("[data-wa]").forEach((link) => { link.href = waLink(link.dataset.wa); });
+    }
+
+    // ---------------------------------------------------------
+    // 2. PHOTO GALLERIES & LIGHTBOX
+    // ---------------------------------------------------------
+    const currentGalleryIndex = { dfamily: 0, dzehra: 0 };
+    let activeLightboxProp = "dzehra";
+    let activeLightboxIdx = 0;
+    let lightboxReturnFocus = null;
+
+    const THUMB_BASE = "thumb relative shrink-0 aspect-[4/3] sm:aspect-[3/2] rounded-lg sm:rounded-xl overflow-hidden border-2 transition-all bg-neutral-200 dark:bg-softsurface bg-clip-padding";
+    const THUMB_ACTIVE = `${THUMB_BASE} border-[#1B1D21] dark:border-white opacity-100`;
+    const THUMB_IDLE = `${THUMB_BASE} border-transparent opacity-70 hover:opacity-100`;
+
+    function renderGallery(propKey) {
+      const prop = PROPERTIES[propKey];
+      const theme = THEME_CLASSES[prop.theme];
+      const host = $("showcase-gallery");
+      currentGalleryIndex[propKey] = 0;
+      const badge = `<div class="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full ${theme.badge} text-xs font-semibold tracking-wide backdrop-blur-sm shadow-sm">${escapeHtml(prop.badge)}</div>`;
+
+      if (!prop.photos.length) {
+        const request = `Salam, boleh kongsikan gambar terkini dan video lawatan ${prop.name}?`;
+        host.innerHTML = `
+          <div class="relative rounded-3xl overflow-hidden min-h-[340px] md:min-h-[380px] lg:min-h-0 lg:aspect-[16/11] bg-gradient-to-br ${theme.panel} flex flex-col items-center justify-center text-center px-6 pt-16 pb-10 sm:p-12">
+            ${badge}
+            <div class="w-16 h-16 rounded-2xl bg-white/70 dark:bg-softblack/50 flex items-center justify-center ${theme.icon} mb-5 shadow-sm">
+              <i class="ph-duotone ph-images text-3xl" aria-hidden="true"></i>
+            </div>
+            <h4 class="t-card">Lawatan foto atas permintaan</h4>
+            <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2 max-w-md leading-relaxed">
+              Galeri ${escapeHtml(prop.name)} sedang dikemas kini. Hubungi kami dan kami akan hantar gambar terkini serta video lawatan bilik tidur, ruang tamu dan taman.
+            </p>
+            <a href="${waLink(request)}" target="_blank" rel="noopener noreferrer"
+               class="mt-6 px-5 py-3 rounded-full ${theme.button} lift text-sm font-medium inline-flex items-center gap-2 shadow-sm transition-colors">
+              <i class="ph-fill ph-whatsapp-logo text-lg" aria-hidden="true"></i><span>Minta Gambar & Video</span>
+            </a>
+          </div>`;
+        return;
+      }
+
+      const first = prop.photos[0];
+      const count = prop.photos.length;
+      const thumbCols = count <= 6 ? count : Math.ceil(count / 2); // phones: e.g. 7 photos → rows of 4 + 3
+      host.innerHTML = `
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[440px] bg-neutral-200 dark:bg-softsurface touch-pan-y stage" id="${propKey}-stage">
+          <img id="${propKey}-main-img" src="${first.url}" ${first.srcset ? `srcset="${first.srcset}" sizes="${GALLERY_SIZES}"` : ""} alt="${escapeHtml(prop.name + ": " + first.caption)}"
+               class="absolute inset-0 w-full h-full object-cover gallery-fade cursor-zoom-in" decoding="async" />
+          ${badge}
+          <button type="button" id="${propKey}-expand" aria-label="Buka galeri foto ${escapeHtml(prop.name)}"
+                  class="absolute bottom-4 right-4 px-3.5 py-2 rounded-full bg-black/65 hover:bg-black/80 text-white text-xs font-medium backdrop-blur-md inline-flex items-center gap-1.5 transition-all">
+            <i class="ph ph-arrows-out-simple text-sm" aria-hidden="true"></i>
+            <span>Lihat Foto (<span id="${propKey}-counter">1/${prop.photos.length}</span>)</span>
+          </button>
+        </div>
+        <div id="${propKey}-thumbs" class="overflow-x-auto no-scrollbar py-1" role="group" aria-label="Gambar kecil ${escapeHtml(prop.name)}">
+          <div class="thumb-row flex flex-wrap justify-center gap-2 sm:flex-nowrap sm:gap-2.5 sm:px-0.5" style="--thumb-cols:${thumbCols}">
+          ${prop.photos.map((photo, index) => `
+            <button type="button" data-thumb="${index}" id="${propKey}-thumb-${index}"
+                    aria-label="Papar foto ${index + 1}: ${escapeHtml(photo.caption)}" ${index === 0 ? 'aria-current="true"' : ""}
+                    class="${index === 0 ? THUMB_ACTIVE : THUMB_IDLE}">
+              <img src="${photo.thumb || photo.url}" alt="" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </button>`).join("")}
+          </div>
+        </div>`;
+
+      $(`${propKey}-main-img`).addEventListener("click", () => openLightbox(propKey, currentGalleryIndex[propKey]));
+      $(`${propKey}-expand`).addEventListener("click", () => openLightbox(propKey, currentGalleryIndex[propKey]));
+      $(`${propKey}-thumbs`).addEventListener("click", (event) => {
+        const thumb = event.target.closest("[data-thumb]");
+        if (thumb) selectGalleryImage(propKey, Number(thumb.dataset.thumb));
+      });
+      addSwipe($(`${propKey}-stage`), (dir) => selectGalleryImage(propKey, currentGalleryIndex[propKey] + dir, dir), () => $(`${propKey}-main-img`));
+    }
+
+    // ---------------------------------------------------------
+    // 2b. HOMESTAY SHOWCASE (one section, segmented switch)
+    // ---------------------------------------------------------
+    let activeShowcase = "dfamily";
+    let showcaseTimer = null;
+    let showcaseAnims = [];
+    let showcaseToken = 0;
+    let lastShowcase = "dfamily";
+    const SHOWCASE_TAB_ACTIVE = "seg-tab relative z-10 inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 rounded-full font-bold text-[15px] sm:text-base whitespace-nowrap transition-colors text-white";
+    const SHOWCASE_TAB_IDLE = "seg-tab relative z-10 inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-2.5 rounded-full font-bold text-[15px] sm:text-base whitespace-nowrap transition-colors text-neutral-600 dark:text-neutral-300 hover:text-[#1B1D21] dark:hover:text-white";
+    const SHOWCASE_INDICATOR = "seg-indicator absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full";
+
+    function renderDetails(propKey) {
+      const prop = PROPERTIES[propKey];
+      const t = THEME_CLASSES[prop.theme];
+      const tiers = prop.packages.map((_, i) => {
+        const nights = i + 1;
+        const q = quote(propKey, nights);
+        const best = nights === prop.packages.length;
+        return `
+          <div class="px-1.5 py-2.5 sm:p-2.5 rounded-xl bg-white/80 dark:bg-softblack/60 ${best ? "ring-1 " + t.ring : ""}">
+            <span class="text-xs ${nights === 1 ? "text-neutral-500 dark:text-neutral-400" : t.icon} ${best ? "font-semibold" : "font-medium"} block">${nights} Malam</span>
+            <span class="block t-price font-data">${formatRM(q.total)}</span>
+            <span class="block text-xs whitespace-nowrap ${q.discount ? t.icon + (best ? " font-semibold" : "") : "text-neutral-500 dark:text-neutral-400"}">${q.discount ? `Jimat ${formatRM(q.discount)}` : "Harga biasa"}</span>
+          </div>`;
+      }).join("");
+
+      $("showcase-details").innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="t-eyebrow ${t.icon}">${escapeHtml(prop.eyebrow)}</span>
+          </div>
+          <h3 class="t-title mt-2">${escapeHtml(prop.name)}</h3>
+        </div>
+
+        <dl class="border-y border-black/10 dark:border-white/10 py-4 space-y-2.5 text-sm">
+          ${prop.specs.map(([label, value]) => `
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:justify-between sm:gap-4 py-1"><dt class="text-neutral-500 dark:text-neutral-400 sm:shrink-0">${escapeHtml(label)}</dt><dd class="font-medium sm:text-right">${escapeHtml(value)}</dd></div>`).join("")}
+        </dl>
+
+        <ul class="flex flex-wrap gap-2" aria-label="Kemudahan ${escapeHtml(prop.name)}">
+          ${prop.amenities.map(([icon, label]) => `
+            <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-linen dark:bg-softsurface text-xs font-medium"><i class="ph-duotone ${icon} ${t.icon}" aria-hidden="true"></i> ${escapeHtml(label)}</li>`).join("")}
+        </ul>
+
+        <div class="rounded-2xl border ${t.strip} p-3.5 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="t-eyebrow ${t.icon}">Harga Pakej</span>
+            <span class="font-data text-[13px] text-neutral-600 dark:text-neutral-300">${formatRM(prop.rate)} / malam</span>
+          </div>
+          <div class="grid grid-cols-${prop.packages.length} gap-2 sm:gap-3 text-center">${tiers}</div>
+          <p class="mt-3 text-xs text-neutral-600 dark:text-neutral-400">Setiap malam tambahan selepas ${prop.packages.length} malam: <strong class="font-data">${formatRM(prop.extraNight)}</strong></p>
+        </div>`;
+    }
+
+    function selectShowcase(propKey, { focus = false, animate = true } = {}) {
+      if (!PROPERTIES[propKey]) return;
+      activeShowcase = propKey;
+      const keys = Object.keys(PROPERTIES);
+      keys.forEach((key) => {
+        const tab = $(`showcase-tab-${key}`);
+        const active = key === propKey;
+        const wasActive = tab.getAttribute("aria-selected") === "true";
+        tab.className = active ? SHOWCASE_TAB_ACTIVE : SHOWCASE_TAB_IDLE;
+        const icon = tab.querySelector("i");
+        icon.classList.toggle("ph-fill", active);
+        icon.classList.toggle("ph-duotone", !active);
+        if (active && !wasActive) replayAnimation(icon, "pop");
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && focus) tab.focus();
+      });
+      const indicator = $("showcaseIndicator");
+      indicator.className = `${SHOWCASE_INDICATOR} ${THEME_CLASSES[PROPERTIES[propKey].theme].indicator}`;
+      indicator.style.transform = `translateX(${keys.indexOf(propKey) * 100}%)`;
+      $("showcasePanel").setAttribute("aria-labelledby", `showcase-tab-${propKey}`);
+
+      const render = () => { renderGallery(activeShowcase); renderDetails(activeShowcase); };
+      const dir = keys.indexOf(propKey) >= keys.indexOf(lastShowcase) ? 1 : -1;
+      lastShowcase = propKey;
+      window.clearTimeout(showcaseTimer);
+      showcaseAnims.forEach((a) => a.cancel());
+      showcaseAnims = [];
+      if (!animate || !canAnimate()) { render(); return; }
+      const parts = [$("showcase-gallery"), $("showcase-details")];
+      const distance = window.innerWidth < 640 ? 16 : 28;
+      const token = ++showcaseToken;
+      showcaseAnims = parts.map((el, i) => el.animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translate3d(${-dir * distance}px, 0, 0)` }],
+        { duration: 180, delay: i * 40, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }
+      ));
+      const swapIn = () => {
+        if (token !== showcaseToken) return; // a newer switch took over
+        window.clearTimeout(showcaseTimer);
+        render();
+        parts.forEach((el, i) => slideIn(el, dir, { distance, duration: 480, delay: i * 70 }));
+        showcaseAnims.forEach((a) => a.cancel());
+        showcaseAnims = [];
+      };
+      Promise.all(showcaseAnims.map((a) => a.finished)).then(swapIn, () => {});
+      showcaseTimer = window.setTimeout(swapIn, 320); // never left half-way if the browser pauses animations
+    }
+
+    function initShowcase() {
+      const tabs = [...document.querySelectorAll("[data-showcase]")];
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.showcase === activeShowcase) return;
+          selectShowcase(tab.dataset.showcase);
+          setCalcProperty(tab.dataset.showcase); // keep the calculator in step
+        });
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+          selectShowcase(next.dataset.showcase, { focus: true });
+          setCalcProperty(next.dataset.showcase);
+        });
+      });
+      document.querySelectorAll("[data-show-property]").forEach((link) => {
+        link.addEventListener("click", () => selectShowcase(link.dataset.showProperty, { animate: false }));
+      });
+      const fromHash = window.location.hash.slice(1);
+      selectShowcase(PROPERTIES[fromHash] ? fromHash : "dfamily", { animate: false });
+      if (PROPERTIES[fromHash]) $("homestays").scrollIntoView();
+    }
+
+    function selectGalleryImage(propKey, rawIndex, dir) {
+      const photos = PROPERTIES[propKey].photos;
+      if (!photos.length) return;
+      const index = (rawIndex + photos.length) % photos.length;
+      if (index === currentGalleryIndex[propKey] && dir === undefined) return;
+      const direction = dir || (index >= currentGalleryIndex[propKey] ? 1 : -1);
+      currentGalleryIndex[propKey] = index;
+      const photo = photos[index];
+      const mainImg = $(`${propKey}-main-img`);
+
+      mainImg.classList.add("is-swapping");
+      const next = new Image();
+      next.onload = next.onerror = () => {
+        if (currentGalleryIndex[propKey] !== index) return; // a newer photo was chosen meanwhile
+        if (photo.srcset) { mainImg.sizes = GALLERY_SIZES; mainImg.srcset = photo.srcset; } else mainImg.removeAttribute("srcset");
+        mainImg.src = photo.url;
+        mainImg.alt = `${PROPERTIES[propKey].name}: ${photo.caption}`;
+        mainImg.classList.remove("is-swapping");
+        if (canAnimate()) mainImg.animate(
+          [{ opacity: .35, transform: `translate3d(${direction * 4}%, 0, 0) scale(1.02)` }, { opacity: 1, transform: "none" }],
+          { duration: 560, easing: "cubic-bezier(.16,1,.3,1)" }
+        );
+      };
+      if (photo.srcset) { next.sizes = GALLERY_SIZES; next.srcset = photo.srcset; }
+      next.src = photo.url;
+
+      $(`${propKey}-counter`).textContent = `${index + 1}/${photos.length}`;
+      photos.forEach((_, idx) => {
+        const thumb = $(`${propKey}-thumb-${idx}`);
+        thumb.className = idx === index ? THUMB_ACTIVE : THUMB_IDLE;
+        if (idx === index) thumb.setAttribute("aria-current", "true");
+        else thumb.removeAttribute("aria-current");
+      });
+      $(`${propKey}-thumb-${index}`).scrollIntoView({ block: "nearest", inline: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+    }
+
+    function addSwipe(element, onSwipe, getDragTarget) {
+      let start = null;
+      let swiped = false;
+      let dragging = null;
+      const release = (dx) => {
+        if (!dragging) return;
+        const target = dragging;
+        dragging = null;
+        target.style.transform = "";
+        if (dx && canAnimate()) target.animate([{ transform: `translate3d(${dx}px, 0, 0)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.16,1,.3,1)" });
+      };
+      element.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") start = { x: e.clientX, y: e.clientY }; });
+      element.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "touch" || !start || !getDragTarget || reducedMotion()) return;
+        const dx = e.clientX - start.x;
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - start.y)) return;
+        dragging = getDragTarget();
+        if (dragging) dragging.style.transform = `translate3d(${dx * 0.35}px, 0, 0)`; // follows the finger with a little resistance
+      }, { passive: true });
+      element.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "touch" || !start) return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        start = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          release(0);
+          swiped = true;
+          onSwipe(dx < 0 ? 1 : -1);
+          setTimeout(() => { swiped = false; }, 400);
+        } else release(dx * 0.35); // not far enough: spring back
+      });
+      element.addEventListener("pointercancel", () => { start = null; release(0); });
+      // Swallow the click that follows a swipe so it doesn't open the lightbox
+      element.addEventListener("click", (e) => { if (swiped) { e.stopPropagation(); e.preventDefault(); } }, true);
+    }
+
+    const lightboxModal = $("lightboxModal");
+
+    function openLightbox(propKey, index) {
+      if (!PROPERTIES[propKey].photos.length) return;
+      activeLightboxProp = propKey;
+      activeLightboxIdx = index;
+      lightboxReturnFocus = document.activeElement;
+      updateLightboxView();
+      lightboxModal.classList.remove("hidden");
+      lightboxModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      $("lightboxClose").focus();
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add("hidden");
+      lightboxModal.classList.remove("flex");
+      document.body.style.overflow = "";
+      if (lightboxReturnFocus && lightboxReturnFocus.focus) lightboxReturnFocus.focus();
+    }
+
+    function stepLightbox(delta) {
+      const photos = PROPERTIES[activeLightboxProp].photos;
+      activeLightboxIdx = (activeLightboxIdx + delta + photos.length) % photos.length;
+      updateLightboxView(delta > 0 ? 1 : -1);
+      selectGalleryImage(activeLightboxProp, activeLightboxIdx, delta > 0 ? 1 : -1);
+    }
+
+    function updateLightboxView(dir = 0) {
+      const prop = PROPERTIES[activeLightboxProp];
+      const photo = prop.photos[activeLightboxIdx];
+      $("lightboxTitle").textContent = prop.name;
+      $("lightboxCaption").textContent = photo.caption;
+      $("lightboxCount").textContent = `${activeLightboxIdx + 1} / ${prop.photos.length}`;
+      $("lightboxImg").src = photo.url;
+      if (dir) { $("lightboxImg").classList.remove("lb-in"); slideIn($("lightboxImg"), dir, { distance: 48, duration: 420 }); }
+      else replayAnimation($("lightboxImg"), "lb-in");
+      $("lightboxImg").alt = `${prop.name}: ${photo.caption}`;
+    }
+
+    $("lightboxClose").addEventListener("click", closeLightbox);
+    $("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+    $("lightboxNext").addEventListener("click", () => stepLightbox(1));
+    lightboxModal.addEventListener("click", (e) => { if (e.target === lightboxModal || e.target === $("lightboxStage")) closeLightbox(); });
+    addSwipe($("lightboxStage"), (dir) => stepLightbox(dir), () => $("lightboxImg"));
+
+    document.addEventListener("keydown", (e) => {
+      if (lightboxModal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "Tab") {
+        // Keep focus inside the dialog
+        const focusables = [...lightboxModal.querySelectorAll("button")];
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 3. GUEST REVIEWS (assets/reviews.json)
+    // ---------------------------------------------------------
+    function ratingStars(rating) {
+      const filled = Math.max(0, Math.min(5, Math.round(rating || 0)));
+      return `${"★".repeat(filled)}${"☆".repeat(5 - filled)}`;
+    }
+
+    function safeExternalUrl(value) {
+      if (typeof value !== "string" || !value.trim()) return null;
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+      } catch { return null; }
+    }
+
+    function setReviewStatus(card, message, state) {
+      const status = card.querySelector("[data-review-status]");
+      status.textContent = message;
+      status.dataset.state = state;
+    }
+
+    function renderReview(card, review) {
+      const entry = document.createElement("article");
+      entry.className = "review-entry h-full flex flex-col rounded-2xl bg-linen/70 dark:bg-softblack/70 p-5 overflow-hidden";
+
+      const header = document.createElement("div");
+      header.className = "flex items-start justify-between gap-3";
+      const authorUrl = safeExternalUrl(review.authorUrl);
+      const author = document.createElement(authorUrl ? "a" : "span");
+      author.className = "text-sm font-semibold" + (authorUrl ? " hover:underline" : "");
+      author.textContent = review.author || review.name || "Tetamu";
+      if (authorUrl) { author.href = authorUrl; author.target = "_blank"; author.rel = "noopener noreferrer"; }
+
+      const stars = document.createElement("span");
+      stars.className = "text-xs text-[#C08A2E] tracking-[1px] whitespace-nowrap";
+      stars.textContent = ratingStars(review.rating);
+      stars.setAttribute("role", "img");
+      stars.setAttribute("aria-label", `Penilaian ${review.rating} daripada 5`);
+      header.append(author, stars);
+
+      const text = document.createElement("p");
+      text.className = "mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300 line-clamp-4 whitespace-pre-line [overflow-wrap:anywhere]";
+      text.textContent = `“${(review.text ?? review.comment).trim()}”`;
+
+      const meta = document.createElement("p");
+      meta.className = "mt-auto pt-3 text-xs text-neutral-500 dark:text-neutral-400";
+      meta.textContent = [typeof review.date === "string" ? review.date : "", typeof review.source === "string" ? review.source : "Google Maps"].filter(Boolean).join(" · ");
+
+      entry.append(header, text, meta);
+      card.querySelector("[data-review-list]").append(entry);
+    }
+
+    function validateReview(review, propertyId) {
+      const body = review && (review.text ?? review.comment);
+      const isValid = review && typeof review === "object"
+        && typeof body === "string" && body.trim().length > 0
+        && Number.isFinite(review.rating) && review.rating >= 1 && review.rating <= 5
+        && (review.author === undefined || typeof review.author === "string")
+        && (review.name === undefined || typeof review.name === "string")
+        && (review.date === undefined || typeof review.date === "string")
+        && (review.source === undefined || typeof review.source === "string")
+        && (review.authorUrl === undefined || safeExternalUrl(review.authorUrl));
+      if (!isValid) throw new Error(`Format ulasan tidak sah untuk ${propertyId}; semak author/name, rating (1–5) dan text/comment.`);
+    }
+
+    function initializeReviewCarousel(card, reviewCount) {
+      const carousel = card.querySelector("[data-review-carousel]");
+      const entries = [...card.querySelectorAll(".review-entry")];
+      const controls = card.querySelector("[data-review-controls]");
+      const countLabel = card.querySelector("[data-review-count]");
+      let currentIndex = 0;
+      let timer = null;
+
+      carousel.hidden = reviewCount === 0;
+      controls.hidden = reviewCount < 2;
+      if (reviewCount === 0) return;
+
+      const showReview = (index, dir = 1) => {
+        currentIndex = (index + entries.length) % entries.length;
+        entries.forEach((entry, i) => { entry.hidden = i !== currentIndex; });
+        slideIn(entries[currentIndex], dir, { distance: 14, duration: 450 });
+        countLabel.textContent = `${currentIndex + 1} / ${entries.length}`;
+      };
+      const stopAutoplay = () => { window.clearInterval(timer); timer = null; };
+      const startAutoplay = () => {
+        if (timer || entries.length < 2 || document.hidden || carousel.matches(":hover")
+          || carousel.contains(document.activeElement) || reducedMotion()) return;
+        timer = window.setInterval(() => showReview(currentIndex + 1), REVIEW_AUTOPLAY_INTERVAL);
+      };
+      const moveReview = (dir) => { showReview(currentIndex + dir, dir); stopAutoplay(); startAutoplay(); };
+
+      showReview(0);
+      if (entries.length < 2) return;
+      card.querySelector("[data-review-prev]").addEventListener("click", () => moveReview(-1));
+      card.querySelector("[data-review-next]").addEventListener("click", () => moveReview(1));
+      addSwipe(card.querySelector("[data-review-list]"), (dir) => moveReview(dir), () => entries[currentIndex]);
+      carousel.addEventListener("pointerenter", stopAutoplay);
+      carousel.addEventListener("pointerleave", startAutoplay);
+      carousel.addEventListener("focusin", stopAutoplay);
+      carousel.addEventListener("focusout", (e) => { if (!carousel.contains(e.relatedTarget)) startAutoplay(); });
+      document.addEventListener("visibilitychange", () => { if (document.hidden) stopAutoplay(); else startAutoplay(); });
+      startAutoplay();
+    }
+
+    async function loadReviews() {
+      const cards = [...document.querySelectorAll("[data-property-reviews]")];
+      try {
+        const response = await fetch(REVIEW_DATA_URL, { cache: "no-cache" });
+        if (!response.ok) throw new Error(`${REVIEW_DATA_URL} tidak dapat dimuatkan (HTTP ${response.status}).`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error(`${REVIEW_DATA_URL} mesti mengandungi array JSON.`);
+
+        const properties = new Map();
+        entries.forEach((entry) => {
+          if (!entry || typeof entry !== "object" || Array.isArray(entry) || typeof entry.id !== "string" || !entry.id.trim() || properties.has(entry.id)) {
+            throw new Error("Setiap homestay dalam fail ulasan mesti mempunyai id unik.");
+          }
+          properties.set(entry.id, entry);
+        });
+
+        const reviewData = cards.map((card) => {
+          const propertyId = card.dataset.propertyReviews;
+          const property = properties.get(propertyId);
+          if (!property) throw new Error(`Tiada data ulasan untuk ${propertyId} dalam ${REVIEW_DATA_URL}.`);
+          const reviews = property.reviews ?? [];
+          if (!Array.isArray(reviews)) throw new Error(`Ulasan untuk ${propertyId} mesti berupa array.`);
+          reviews.forEach((review) => validateReview(review, propertyId));
+          if (property.rating !== undefined && property.rating !== null && (!Number.isFinite(property.rating) || property.rating < 0 || property.rating > 5)) {
+            throw new Error(`Rating untuk ${propertyId} mesti nombor antara 0 hingga 5, atau null.`);
+          }
+          return { card, property, reviews };
+        });
+
+        let weighted = 0;
+        let totalReviews = 0;
+        reviewData.forEach(({ card, property, reviews }) => {
+          const average = reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null;
+          const rating = Number.isFinite(property.rating) ? property.rating : average;
+          card.querySelector("[data-rating]").textContent = rating === null ? "—" : rating.toFixed(1);
+          const starsEl = card.querySelector("[data-rating-stars]");
+          starsEl.textContent = rating === null ? "☆☆☆☆☆" : ratingStars(rating);
+          card.querySelector("[data-rating-count]").textContent = `${reviews.length} ulasan`;
+          reviews.forEach((review) => renderReview(card, review));
+          initializeReviewCarousel(card, reviews.length);
+          setReviewStatus(card, reviews.length ? `Memaparkan ${reviews.length} ulasan tetamu.` : "Belum ada ulasan.", reviews.length ? "success" : "empty");
+          if (rating !== null && reviews.length) { weighted += rating * reviews.length; totalReviews += reviews.length; }
+        });
+
+        if (totalReviews) {
+          $("statRating").textContent = `${(weighted / totalReviews).toFixed(1)}★`;
+          $("statRatingNote").textContent = `Daripada ${totalReviews} ulasan tetamu`;
+        }
+      } catch (error) {
+        console.error("Gagal memuatkan data ulasan setempat:", error);
+        const message = window.location.protocol === "file:"
+          ? "Pelayar menyekat pembacaan reviews.json apabila laman dibuka terus sebagai fail. Buka laman melalui pelayan tempatan (contohnya Live Server dalam VS Code), kemudian muat semula."
+          : `Ulasan tidak dapat dimuatkan: ${error.message}`;
+        cards.forEach((card) => {
+          card.querySelector("[data-rating]").textContent = "—";
+          card.querySelector("[data-rating-stars]").textContent = "☆☆☆☆☆";
+          card.querySelector("[data-rating-count]").textContent = "Ulasan tidak tersedia";
+          card.querySelector("[data-review-list]").replaceChildren();
+          card.querySelector("[data-review-carousel]").hidden = true;
+          setReviewStatus(card, message, "error");
+        });
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. INTERACTIVE QUOTATION CALCULATOR
+    // ---------------------------------------------------------
+    const calcState = { property: "dfamily", nights: 2 };
+
+    const PROP_BTN_IDLE = "text-left p-4 rounded-2xl border-2 border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-all";
+    const PROP_BTN_ACTIVE = {
+      dfamily: "text-left p-4 rounded-2xl border-2 transition-all border-sage-deep dark:border-sage bg-sage-light/35 dark:bg-sage-darkbg/50",
+      dzehra: "text-left p-4 rounded-2xl border-2 transition-all border-peach-deep dark:border-peach bg-peach-light/45 dark:bg-peach-darkbg/50"
+    };
+    const PILL_ACTIVE = "flex flex-col items-center justify-center leading-tight py-2.5 px-1.5 sm:px-3 rounded-xl border-2 border-[#1B1D21] bg-[#1B1D21] text-white dark:border-white dark:bg-white dark:text-[#121315] text-[13px] sm:text-sm font-semibold transition-all";
+    const PILL_IDLE = "flex flex-col items-center justify-center leading-tight py-2.5 px-1.5 sm:px-3 rounded-xl border-2 border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-[13px] sm:text-sm font-medium transition-all";
+
+    function setCalcProperty(propKey) {
+      calcState.property = propKey;
+      updateQuoteDisplay();
+    }
+
+    function setCalcNights(n) {
+      calcState.nights = Math.max(1, Math.min(14, Number(n) || 1));
+      $("nightsRange").value = calcState.nights;
+      updateQuoteDisplay();
+    }
+
+    // Keep the slider bubble centred over the handle (22px wide) and fill the track up to it
+    function updateNightsBubble(nights) {
+      const range = $("nightsRange");
+      const pct = (nights - Number(range.min)) / (Number(range.max) - Number(range.min));
+      const bubble = $("nightsBubble");
+      bubble.textContent = `${nights} malam`;
+      bubble.style.left = `calc(${pct * 100}% + ${11 - pct * 22}px)`;
+      range.style.setProperty("--fill", `calc(${pct * 100}% + ${11 - pct * 22}px)`);
+    }
+
+    function updateQuoteDisplay() {
+      const { prop, subtotal, total, discount, avg } = quote(calcState.property, calcState.nights);
+      const nights = calcState.nights;
+      const nightWord = "Malam";
+
+      Object.keys(PROPERTIES).forEach((key) => {
+        const btn = $(`select-${key}`);
+        const active = key === calcState.property;
+        btn.className = active ? PROP_BTN_ACTIVE[key] : PROP_BTN_IDLE;
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      [1, 2, 3].forEach((n) => {
+        const pill = $(`pill-${n}`);
+        pill.className = nights === n ? PILL_ACTIVE : PILL_IDLE;
+        pill.setAttribute("aria-pressed", String(nights === n));
+      });
+      [2, 3].forEach((n) => {
+        const saving = quote(calcState.property, n).discount;
+        $(`pill-save-${n}`).textContent = saving ? `Jimat ${formatRM(saving)}` : "Harga biasa";
+      });
+
+      $("durationLabel").textContent = `${nights} ${nightWord}${discount ? ` (Jimat ${formatRM(discount)})` : " (Harga Biasa)"}`;
+      $("nightsRange").setAttribute("aria-valuetext", `${nights} ${nightWord.toLowerCase()}`);
+      updateNightsBubble(nights);
+
+      $("summaryPropName").textContent = prop.name;
+      $("summaryMeta").textContent = `${nights} ${nightWord}`;
+
+      const badge = $("discountBadge");
+      const badgeChanged = badge.textContent !== (discount ? `Jimat ${formatRM(discount)}` : "Harga Biasa");
+      if (discount) {
+        badge.textContent = `Jimat ${formatRM(discount)}`;
+        badge.className = "shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-sage/25 text-[#A9CFC5] text-xs font-semibold text-center";
+        $("discountRow").hidden = false;
+        $("discountLabel").textContent = `Harga Pakej ${nights} Malam`;
+        $("discountAmount").textContent = `- ${formatRM(discount)}`;
+      } else {
+        badge.textContent = "Harga Biasa";
+        badge.className = "shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-white/10 text-neutral-300 text-xs font-medium text-center";
+        $("discountRow").hidden = true;
+      }
+
+      if (badgeChanged) replayAnimation(badge, "pop");
+      $("baseCalcLine").textContent = `${formatRM(prop.rate)} × ${nights} ${nightWord.toLowerCase()}`;
+      $("subtotalAmount").textContent = formatRM(subtotal);
+      animateAmount($("finalTotalAmount"), total);
+      $("finalTotalSr").textContent = formatRM(total);
+      $("avgPerNightNote").textContent = `Purata ${formatRM(avg)} / malam`;
+      $("depositNote").textContent = formatRM(prop.deposit);
+    }
+
+    function sendQuoteViaWhatsApp() {
+      const { prop, discount, total } = quote(calcState.property, calcState.nights);
+      const nights = calcState.nights;
+      const lines = [
+        "Salam, saya telah membuat sebut harga penginapan di laman web anda dan ingin menyemak kekosongan:",
+        "",
+        `• *Homestay:* ${prop.name}`,
+        `• *Tempoh:* ${nights} Malam`,
+        discount ? `• *Harga Pakej:* Jimat ${formatRM(discount)}` : `• *Kadar:* ${formatRM(prop.rate)} semalam`,
+        `• *Anggaran Jumlah:* ${formatRM(total)} (+ deposit keselamatan ${formatRM(prop.deposit)} yang akan dipulangkan)`,
+        "",
+        "Boleh saya tahu tarikh yang masih kosong? Terima kasih!"
+      ];
+      window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
+    }
+
+    document.querySelectorAll("[data-calc-property]").forEach((b) => b.addEventListener("click", () => setCalcProperty(b.dataset.calcProperty)));
+    document.querySelectorAll("[data-calc-nights]").forEach((b) => b.addEventListener("click", () => setCalcNights(b.dataset.calcNights)));
+    document.querySelectorAll("[data-adjust-nights]").forEach((b) => b.addEventListener("click", () => setCalcNights(calcState.nights + Number(b.dataset.adjustNights))));
+    $("nightsRange").addEventListener("input", (e) => setCalcNights(e.target.value));
+    $("sendQuoteBtn").addEventListener("click", sendQuoteViaWhatsApp);
+
+    // ---------------------------------------------------------
+    // 5. LOCATION MAP SWITCHER
+    // ---------------------------------------------------------
+    const MAP_TAB_ACTIVE = "px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-[#1B1D21] text-white dark:bg-white dark:text-[#121315]";
+    const MAP_TAB_IDLE = "px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-neutral-600 dark:text-neutral-300";
+
+    function switchMap(propKey) {
+      const prop = PROPERTIES[propKey];
+      const frame = $("homestayMapFrame");
+      frame.src = prop.mapUrl;
+      frame.title = `Peta lokasi ${prop.name}`;
+      $("mapAddressLabel").innerHTML = `<i class="ph-fill ph-map-pin ${THEME_CLASSES[prop.theme].icon}" aria-hidden="true"></i> ${escapeHtml(prop.address)}`;
+      Object.keys(PROPERTIES).forEach((key) => {
+        const tab = $(`map-tab-${key}`);
+        tab.className = key === propKey ? MAP_TAB_ACTIVE : MAP_TAB_IDLE;
+        tab.setAttribute("aria-selected", String(key === propKey));
+      });
+    }
+    document.querySelectorAll("[data-map]").forEach((tab) => tab.addEventListener("click", () => switchMap(tab.dataset.map)));
+
+    // ---------------------------------------------------------
+    // 6. DARK MODE & MOBILE NAVIGATION
+    // ---------------------------------------------------------
+    const themeIcon = $("themeIcon");
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      themeIcon.className = isDark ? "ph ph-sun text-lg" : "ph ph-moon text-lg";
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#121315" : "#FAF8F5";
+    }
+    applyTheme(document.documentElement.classList.contains("dark"));
+    $("themeToggle").addEventListener("click", () => {
+      const isNowDark = !document.documentElement.classList.contains("dark");
+      applyTheme(isNowDark);
+      replayAnimation(themeIcon, "spin-in");
+      try { localStorage.setItem("dstay-theme", isNowDark ? "dark" : "light"); } catch (e) {}
+    });
+
+    const mobileMenuBtn = $("mobileMenuBtn");
+    const mobileDrawer = $("mobileDrawer");
+    function setDrawer(open) {
+      if (open === !mobileDrawer.classList.contains("hidden")) return;
+      mobileDrawer.classList.toggle("hidden", !open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+      mobileMenuBtn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+      $("mobileMenuIcon").className = open ? "ph ph-x text-xl spin-in" : "ph ph-list text-xl spin-in";
+    }
+    mobileMenuBtn.addEventListener("click", () => setDrawer(mobileDrawer.classList.contains("hidden")));
+    document.querySelectorAll(".mobile-link").forEach((link) => link.addEventListener("click", () => setDrawer(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mobileDrawer.classList.contains("hidden")) { setDrawer(false); mobileMenuBtn.focus(); } });
+    document.addEventListener("pointerdown", (e) => { if (!$("navbar").contains(e.target)) setDrawer(false); });
+
+    // ---------------------------------------------------------
+    // 7. SCROLL REVEAL
+    // ---------------------------------------------------------
+    function initScrollReveal() {
+      document.querySelectorAll("#mobileDrawer .mobile-link").forEach((link, i) => link.style.setProperty("--i", i));
+      const groups = [...document.querySelectorAll("[data-sr]")];
+      // Number each group's pieces in reading order so they arrive one after another (capped so long lists don't drag)
+      groups.forEach((group) => {
+        group.querySelectorAll("[data-sr-item], [data-sr-children] > *").forEach((item, i) => item.style.setProperty("--sr-i", Math.min(i, 7)));
+      });
+      if (!("IntersectionObserver" in window) || reducedMotion()) return; // everything simply stays visible
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove("pending");
+          observer.unobserve(entry.target); // reveal once, then stop watching
+        });
+      }, { threshold: 0, rootMargin: "0px 0px -8% 0px" }); // reveal as it comes into view
+      const firstScreen = window.innerHeight * 0.92;
+      const pending = new Set();
+      const root = document.documentElement;
+      root.classList.add("sr-instant"); // set the starting state without animating it
+      groups.forEach((group) => {
+        if (group.getBoundingClientRect().top > firstScreen) { group.classList.add("pending"); observer.observe(group); pending.add(group); }
+      });
+      void root.offsetWidth;
+      root.classList.remove("sr-instant");
+      // Backup for browsers or embedded previews that pause the observer: reveal anything that has reached the screen.
+      // Cheap (only the few pending groups are measured, at most every 150ms) and removes itself once all are shown.
+      let lastCheck = 0;
+      let trailing = null;
+      const sweep = () => {
+        const now = Date.now();
+        clearTimeout(trailing);
+        if (now - lastCheck < 150) { trailing = setTimeout(sweep, 160); return; } // always check once more after scrolling stops
+        lastCheck = now;
+        const limit = window.innerHeight * 0.92;
+        pending.forEach((group) => {
+          if (!group.classList.contains("pending")) { pending.delete(group); return; }
+          if (group.getBoundingClientRect().top < limit) { group.classList.remove("pending"); observer.unobserve(group); pending.delete(group); }
+        });
+        if (!pending.size) { clearTimeout(trailing); window.removeEventListener("scroll", sweep); window.removeEventListener("resize", sweep); }
+      };
+      window.addEventListener("scroll", sweep, { passive: true });
+      window.addEventListener("resize", sweep, { passive: true });
+      window.addEventListener("load", () => { lastCheck = 0; sweep(); });
+    }
+
+    // Highlight the menu item for the section in the middle of the screen
+    function initSectionSpy() {
+      const links = [...document.querySelectorAll('.nav-link[href^="#"], .mobile-link[href^="#"]')];
+      const sections = [...new Set([...document.querySelectorAll('.nav-link[href^="#"]')].map((a) => a.getAttribute("href").slice(1)))]
+        .map((id) => $(id)).filter((el) => el && !el.hidden);
+      if (!("IntersectionObserver" in window) || !sections.length) return;
+      const mark = (id) => links.forEach((a) => {
+        if (a.getAttribute("href") === `#${id}`) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) mark(entry.target.id); });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      sections.forEach((sec) => spy.observe(sec));
+    }
+
+    // Header shadow once the page has scrolled (passive, runs at most once per frame)
+    let navScrolled = null;
+    const updateNavShadow = () => {
+      const scrolled = window.scrollY > 8;
+      if (scrolled !== navScrolled) { navScrolled = scrolled; $("navbar").classList.toggle("scrolled", scrolled); }
+    };
+    window.addEventListener("scroll", updateNavShadow, { passive: true });
+    updateNavShadow();
+
+    // ---------------------------------------------------------
+    // 8. HOST ADMIN PORTAL (local demo)
+    // ---------------------------------------------------------
+    const adminPortal = $("admin-portal");
+    const adminLogin = $("admin-login");
+    const adminApp = $("admin-app");
+    const adminLoginMessage = $("admin-login-message");
+    const adminBookingMessage = $("admin-booking-message");
+    const adminMonthInput = $("admin-analytics-month");
+    const adminBookingForm = $("admin-booking-form");
+    const adminReceiptForm = $("admin-receipt-form");
+    const adminReceiptMessage = $("admin-receipt-message");
+    const adminReceiptPrint = $("admin-print-receipt");
+    const adminTabs = [...document.querySelectorAll("[data-admin-tab]")];
+    const adminModules = [...document.querySelectorAll("[data-admin-module]")];
+    const receiptSettings = { businessName: $("admin-business-name"), businessContact: $("admin-business-contact"), note: $("admin-receipt-note") };
+    const adminData = { bookings: [], settings: null };
+    const defaultReceiptSettings = {
+      businessName: "D'Family & D'Zehra Homestay",
+      businessContact: "+60 12-488 9920 · hello@dstaypenang.my",
+      note: "Terima kasih kerana memilih penginapan kami. Kami berharap dapat menyambut anda lagi."
+    };
+    let adminReadError = "";
+    let adminOpener = null;
+
+    function setAdminMessage(element, text, state) {
+      element.textContent = text;
+      element.dataset.state = state;
+    }
+    function adminDateNumber(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return Date.UTC(year, month - 1, day);
+    }
+    function adminNights(checkinDate, checkoutDate) {
+      return (adminDateNumber(checkoutDate) - adminDateNumber(checkinDate)) / 86400000;
+    }
+    function adminMonthBounds(monthKey) {
+      const [year, month] = monthKey.split("-").map(Number);
+      const nextMonth = new Date(Date.UTC(year, month, 1));
+      return {
+        start: `${monthKey}-01`,
+        end: `${nextMonth.getUTCFullYear()}-${String(nextMonth.getUTCMonth() + 1).padStart(2, "0")}-01`,
+        days: new Date(Date.UTC(year, month, 0)).getUTCDate()
+      };
+    }
+    function adminMonthKey(offset = 0, from = new Date()) {
+      const date = new Date(Date.UTC(from.getFullYear(), from.getMonth() + offset, 1));
+      return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+    }
+    function adminMonthStats(monthKey) {
+      const bounds = adminMonthBounds(monthKey);
+      const nightsByProperty = new Map(HOMESTAY_NAMES.map((name) => [name, 0]));
+      let revenue = 0, occupiedNights = 0, bookingCount = 0;
+      adminData.bookings.forEach((booking) => {
+        const stayStart = booking.checkin > bounds.start ? booking.checkin : bounds.start;
+        const stayEnd = booking.checkout < bounds.end ? booking.checkout : bounds.end;
+        if (stayStart >= stayEnd) return;
+        const nights = adminNights(stayStart, stayEnd);
+        occupiedNights += nights;
+        revenue += booking.amount * nights / adminNights(booking.checkin, booking.checkout);
+        nightsByProperty.set(booking.property, (nightsByProperty.get(booking.property) || 0) + nights);
+        bookingCount += 1;
+      });
+      return {
+        revenue, occupiedNights, bookingCount, nightsByProperty,
+        occupancy: bounds.days ? occupiedNights / (HOMESTAY_NAMES.length * bounds.days) * 100 : 0
+      };
+    }
+    function adminCurrency(amount) {
+      return new Intl.NumberFormat("ms-MY", { style: "currency", currency: "MYR" }).format(amount);
+    }
+
+    function loadAdminData() {
+      try {
+        const saved = localStorage.getItem(ADMIN_STORAGE_KEY);
+        if (!saved) { adminData.settings = { ...defaultReceiptSettings }; return; }
+        const parsed = JSON.parse(saved);
+        const bookingsValid = parsed && Array.isArray(parsed.bookings) && parsed.bookings.every((b) => b && typeof b.id === "string"
+          && typeof b.customer === "string" && typeof b.phone === "string" && HOMESTAY_NAMES.includes(b.property)
+          && typeof b.checkin === "string" && typeof b.checkout === "string"
+          && Number.isInteger(b.guests) && b.guests > 0 && Number.isFinite(b.amount) && b.amount > 0 && b.checkin < b.checkout);
+        const s = parsed && parsed.settings;
+        const settingsValid = s && typeof s.businessName === "string" && typeof s.businessContact === "string" && typeof s.note === "string";
+        if (!bookingsValid || !settingsValid) throw new Error("Format data admin demo tidak sah.");
+        adminData.bookings = parsed.bookings;
+        adminData.settings = s;
+      } catch (error) {
+        adminReadError = `Data demo tidak dapat dibaca: ${error.message} Data sedia ada tidak akan ditulis ganti.`;
+        adminData.settings = { ...defaultReceiptSettings };
+      }
+    }
+
+    function saveAdminData() {
+      if (adminReadError) return false;
+      try {
+        localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminData));
+        return true;
+      } catch (error) {
+        $("admin-storage-notice").textContent = `Data tidak dapat disimpan dalam pelayar: ${error.message}`;
+        return false;
+      }
+    }
+
+    function populateAdminReceipt(booking) {
+      $("receipt-input-number").value = `RES-${booking.id.slice(-8).toUpperCase()}`;
+      $("receipt-input-date").value = localDateString(new Date());
+      $("receipt-input-customer").value = booking.customer;
+      $("receipt-input-phone").value = booking.phone || "";
+      $("receipt-input-property").value = booking.property;
+      $("receipt-input-checkin").value = booking.checkin;
+      $("receipt-input-checkout").value = booking.checkout;
+      $("receipt-input-amount").value = booking.amount;
+    }
+
+    function updateAdminReceipt() {
+      const values = new FormData(adminReceiptForm);
+      const receiptDate = String(values.get("receiptDate") || "");
+      const checkinDate = String(values.get("checkin") || "");
+      const checkoutDate = String(values.get("checkout") || "");
+      const amount = Number(values.get("amount"));
+      const validStay = checkinDate && checkoutDate && checkinDate < checkoutDate;
+      const preview = {
+        "receipt-business-name": adminData.settings.businessName || defaultReceiptSettings.businessName,
+        "receipt-business-contact": adminData.settings.businessContact || "",
+        "receipt-note": adminData.settings.note || "",
+        "receipt-number": values.get("receiptNumber") || "—",
+        "receipt-date": receiptDate ? formatBookingDate(receiptDate) : "—",
+        "receipt-customer": values.get("customer") || "—",
+        "receipt-phone": values.get("phone") || "—",
+        "receipt-property": values.get("property") || "—",
+        "receipt-checkin": checkinDate ? formatBookingDate(checkinDate) : "—",
+        "receipt-checkout": checkoutDate ? formatBookingDate(checkoutDate) : "—",
+        "receipt-nights": validStay ? String(adminNights(checkinDate, checkoutDate)) : "—",
+        "receipt-amount": adminCurrency(Number.isFinite(amount) && amount > 0 ? amount : 0)
+      };
+      Object.entries(preview).forEach(([id, value]) => { $(id).textContent = value; });
+      adminReceiptPrint.disabled = !adminReceiptForm.checkValidity() || !validStay || !(amount > 0);
+    }
+
+    function selectAdminTab(name, focus = false) {
+      adminTabs.forEach((tab) => {
+        const selected = tab.dataset.adminTab === name;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focus) tab.focus();
+      });
+      adminModules.forEach((module) => { module.hidden = module.dataset.adminModule !== name; });
+      adminPortal.scrollTop = 0;
+    }
+
+    function renderAdminBookings() {
+      const body = $("admin-bookings");
+      body.replaceChildren();
+      $("admin-empty-bookings").hidden = adminData.bookings.length > 0;
+      adminData.bookings.slice().sort((a, b) => b.checkin.localeCompare(a.checkin)).forEach((booking) => {
+        const row = document.createElement("tr");
+        const details = `${booking.property}\n${formatBookingDate(booking.checkin)}\u00a0–\u00a0${formatBookingDate(booking.checkout)}\n${booking.guests} orang`;
+        [booking.customer, details, adminCurrency(booking.amount)].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        const actions = document.createElement("td");
+        const receiptButton = document.createElement("button");
+        receiptButton.className = "admin-table-action";
+        receiptButton.type = "button";
+        receiptButton.dataset.receiptBooking = booking.id;
+        receiptButton.textContent = "Resit";
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "admin-table-action";
+        deleteButton.type = "button";
+        deleteButton.dataset.deleteBooking = booking.id;
+        deleteButton.textContent = "Padam";
+        actions.append(receiptButton, deleteButton);
+        row.append(actions);
+        body.append(row);
+      });
+    }
+
+    function renderAdminChart(selectedMonth) {
+      const chart = $("admin-revenue-chart");
+      const columns = Array.from({ length: 6 }, (_, index) => {
+        const month = adminMonthKey(index - 5, new Date(`${selectedMonth}-01T00:00:00`));
+        return { month, stats: adminMonthStats(month) };
+      });
+      const maxRevenue = Math.max(...columns.map(({ stats }) => stats.revenue), 1);
+      chart.replaceChildren();
+      columns.forEach(({ month, stats }) => {
+        const column = document.createElement("div");
+        column.className = "admin-chart-column";
+        const value = document.createElement("span");
+        value.className = "admin-chart-value";
+        value.textContent = formatRM(Math.round(stats.revenue));
+        const bar = document.createElement("span");
+        bar.className = "admin-chart-bar";
+        bar.style.height = `${Math.max(stats.revenue ? 5 : 0, stats.revenue / maxRevenue * 100)}%`;
+        const label = document.createElement("span");
+        label.className = "admin-chart-label";
+        label.textContent = new Intl.DateTimeFormat("ms-MY", { month: "short", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
+        column.append(value, bar, label);
+        chart.append(column);
+      });
+    }
+
+    function renderAdminAnalytics() {
+      const month = adminMonthInput.value || adminMonthKey();
+      const stats = adminMonthStats(month);
+      $("admin-month-revenue").textContent = adminCurrency(stats.revenue);
+      $("admin-occupancy").textContent = `${stats.occupancy.toFixed(1)}%`;
+      $("admin-booking-count").textContent = String(stats.bookingCount);
+      renderAdminChart(month);
+
+      const recommendation = $("admin-recommendation");
+      if (!adminData.bookings.length) {
+        recommendation.textContent = "Tambah rekod tempahan demo untuk mengira hasil, penghunian dan cadangan.";
+        return;
+      }
+      const bounds = adminMonthBounds(month);
+      const mostOccupied = [...stats.nightsByProperty.entries()].sort((a, b) => b[1] - a[1])[0];
+      const messages = [];
+      if (stats.occupancy >= 75) messages.push(`Penghunian bulan ini tinggi (${stats.occupancy.toFixed(1)}%). Semak ketersediaan sebelum menerima tempahan tambahan.`);
+      else if (stats.occupancy < 30) messages.push(`Penghunian bulan ini rendah (${stats.occupancy.toFixed(1)}%). Pertimbangkan promosi untuk tarikh kosong.`);
+      else messages.push(`Penghunian bulan ini ${stats.occupancy.toFixed(1)}%; pantau tempahan untuk tarikh yang masih kosong.`);
+      if (mostOccupied && mostOccupied[1] > 0) {
+        messages.push(`${mostOccupied[0]} mencatat penghunian tertinggi (${(mostOccupied[1] / bounds.days * 100).toFixed(1)}%) dalam bulan dipilih.`);
+      }
+      const previousMonth = adminMonthStats(adminMonthKey(-1, new Date(`${month}-01T00:00:00`)));
+      if (previousMonth.revenue > 0) {
+        const change = (stats.revenue - previousMonth.revenue) / previousMonth.revenue * 100;
+        messages.push(`Hasil ${change >= 0 ? "meningkat" : "menurun"} ${Math.abs(change).toFixed(1)}% berbanding bulan sebelumnya.`);
+      }
+      recommendation.textContent = messages.join(" ");
+    }
+
+    function renderAdminDashboard() {
+      selectAdminTab("dashboard");
+      if (!adminMonthInput.value) adminMonthInput.value = adminMonthKey();
+      renderAdminBookings();
+      renderAdminAnalytics();
+      adminReceiptForm.reset();
+      receiptSettings.businessName.value = adminData.settings.businessName;
+      receiptSettings.businessContact.value = adminData.settings.businessContact;
+      receiptSettings.note.value = adminData.settings.note;
+      $("receipt-input-number").value = `RES-${Date.now().toString().slice(-8)}`;
+      $("receipt-input-date").value = localDateString(new Date());
+      updateAdminReceipt();
+      if (adminReadError) {
+        $("admin-storage-notice").textContent = adminReadError;
+        adminBookingForm.querySelector('button[type="submit"]').disabled = true;
+      }
+    }
+
+    function openAdminPortal(event) {
+      adminOpener = event && event.currentTarget;
+      adminPortal.hidden = false;
+      adminPortal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("admin-open");
+      adminLogin.hidden = false;
+      adminApp.hidden = true;
+      adminLogin.reset();
+      adminLoginMessage.textContent = "";
+      $("admin-passcode").focus();
+    }
+
+    function closeAdminPortal() {
+      adminPortal.hidden = true;
+      adminPortal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("admin-open");
+      adminLogin.hidden = false;
+      adminApp.hidden = true;
+      if (adminOpener) adminOpener.focus();
+    }
+
+    // Suggest an amount from the public rates when a booking's homestay/dates change
+    function suggestAdminAmount() {
+      const form = new FormData(adminBookingForm);
+      const checkin = String(form.get("checkin") || "");
+      const checkout = String(form.get("checkout") || "");
+      const key = Object.keys(PROPERTIES).find((k) => PROPERTIES[k].name === form.get("property"));
+      if (!key || !checkin || !checkout || checkin >= checkout) return;
+      const nights = adminNights(checkin, checkout);
+      const q = quote(key, nights);
+      $("admin-amount").value = q.total;
+      $("admin-amount-hint").textContent = `Dicadangkan mengikut harga pakej laman web: ${nights} malam = ${formatRM(q.total)}. Ubah jika harga lain telah dipersetujui.`;
+    }
+
+    loadAdminData();
+    document.querySelectorAll("[data-admin-open]").forEach((b) => b.addEventListener("click", openAdminPortal));
+    document.querySelector("[data-admin-close]").addEventListener("click", closeAdminPortal);
+    adminLogin.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (new FormData(adminLogin).get("passcode") !== ADMIN_DEMO_PASSCODE) {
+        setAdminMessage(adminLoginMessage, "Passcode tidak tepat.", "error");
+        $("admin-passcode").select();
+        return;
+      }
+      adminLogin.hidden = true;
+      adminApp.hidden = false;
+      renderAdminDashboard();
+    });
+    adminTabs.forEach((tab) => {
+      tab.addEventListener("click", () => selectAdminTab(tab.dataset.adminTab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const next = adminTabs[(adminTabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + adminTabs.length) % adminTabs.length];
+        selectAdminTab(next.dataset.adminTab, true);
+      });
+    });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !adminPortal.hidden) closeAdminPortal(); });
+
+    adminMonthInput.addEventListener("change", renderAdminAnalytics);
+    ["admin-property", "admin-checkin", "admin-checkout"].forEach((id) => $(id).addEventListener("change", suggestAdminAmount));
+    adminBookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!adminBookingForm.reportValidity() || adminReadError) return;
+      const values = new FormData(adminBookingForm);
+      const booking = {
+        id: `${Date.now()}${Math.random().toString(36).slice(2, 8)}`,
+        customer: String(values.get("customer")).trim(),
+        phone: String(values.get("phone")).trim(),
+        property: String(values.get("property")),
+        checkin: String(values.get("checkin")),
+        checkout: String(values.get("checkout")),
+        guests: Number(values.get("guests")),
+        amount: Number(values.get("amount"))
+      };
+      if (booking.checkin >= booking.checkout) { setAdminMessage(adminBookingMessage, "Tarikh daftar keluar mesti selepas tarikh daftar masuk.", "error"); return; }
+      const conflict = adminData.bookings.some((b) => b.property === booking.property && b.checkin < booking.checkout && b.checkout > booking.checkin);
+      if (conflict) { setAdminMessage(adminBookingMessage, "Tempahan ini bertindih dengan rekod homestay yang sama.", "error"); return; }
+      adminData.bookings.push(booking);
+      if (!saveAdminData()) {
+        adminData.bookings.pop();
+        setAdminMessage(adminBookingMessage, "Rekod tidak disimpan. Semak mesej storan di atas.", "error");
+        return;
+      }
+      adminBookingForm.reset();
+      $("admin-amount-hint").textContent = "Tip: pilih homestay dan tarikh untuk mengisi jumlah secara automatik mengikut kadar laman web.";
+      setAdminMessage(adminBookingMessage, "Tempahan disimpan. Tekan Resit pada rekod untuk menyediakan e-resit.", "success");
+      renderAdminBookings();
+      renderAdminAnalytics();
+    });
+
+    adminReceiptForm.addEventListener("input", updateAdminReceipt);
+    adminReceiptForm.addEventListener("change", updateAdminReceipt);
+    $("admin-preview-receipt").addEventListener("click", () => {
+      updateAdminReceipt();
+      if (!adminReceiptForm.reportValidity()) { setAdminMessage(adminReceiptMessage, "Lengkapkan medan wajib untuk pratonton dan cetak resit.", "error"); return; }
+      const values = new FormData(adminReceiptForm);
+      if (String(values.get("checkin")) >= String(values.get("checkout"))) { setAdminMessage(adminReceiptMessage, "Tarikh daftar keluar mesti selepas tarikh daftar masuk.", "error"); return; }
+      setAdminMessage(adminReceiptMessage, "Pratonton resit dikemas kini. Semak sebelum mencetak.", "success");
+    });
+
+    const readReceiptSettings = () => ({
+      businessName: receiptSettings.businessName.value.trim(),
+      businessContact: receiptSettings.businessContact.value.trim(),
+      note: receiptSettings.note.value.trim()
+    });
+    Object.values(receiptSettings).forEach((input) => {
+      input.addEventListener("input", () => { adminData.settings = readReceiptSettings(); updateAdminReceipt(); });
+      input.addEventListener("change", () => {
+        adminData.settings = readReceiptSettings();
+        if (!saveAdminData()) $("admin-storage-notice").textContent = "Tetapan resit tidak dapat disimpan dalam pelayar ini.";
+      });
+    });
+
+    $("admin-bookings").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.receiptBooking) {
+        const booking = adminData.bookings.find((item) => item.id === button.dataset.receiptBooking);
+        if (booking) {
+          populateAdminReceipt(booking);
+          updateAdminReceipt();
+          selectAdminTab("receipt");
+          $("receipt-input-number").focus();
+        }
+      }
+      if (button.dataset.deleteBooking) {
+        const index = adminData.bookings.findIndex((item) => item.id === button.dataset.deleteBooking);
+        if (index < 0 || !window.confirm("Padam rekod demo ini?")) return;
+        const [deleted] = adminData.bookings.splice(index, 1);
+        if (!saveAdminData()) { adminData.bookings.splice(index, 0, deleted); return; }
+        renderAdminBookings();
+        renderAdminAnalytics();
+      }
+    });
+    adminReceiptPrint.addEventListener("click", () => {
+      updateAdminReceipt();
+      if (!adminReceiptForm.reportValidity()) return;
+      const values = new FormData(adminReceiptForm);
+      if (String(values.get("checkin")) >= String(values.get("checkout"))) { setAdminMessage(adminReceiptMessage, "Tarikh daftar keluar mesti selepas tarikh daftar masuk.", "error"); return; }
+      window.print();
+    });
+
+    // ---------------------------------------------------------
+    // 9. INITIALISATION
+    // ---------------------------------------------------------
+    $("footerYear").textContent = String(new Date().getFullYear());
+    initWhatsAppLinks();
+    renderPrices();
+    initShowcase();
+    updateQuoteDisplay();
+    initScrollReveal();
+    initSectionSpy();
+    loadReviews();
+  </script>
+</body>
+</html>
