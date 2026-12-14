@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF8F5" />
-  <title>D'Family & D'Zehra Homestay — Homestay Keluarga di Kg Sebatu, Merlimau, Melaka</title>
+  <title>D'Family & D'Zehra Homestay</title>
   <meta name="description" content="Homestay keluarga yang selesa dan minimalis di Kg Sebatu, Merlimau, Melaka. Terokai D'Family Homestay dan D'Zehra Homestay dengan harga telus dan sebut harga segera." />
 
   <!-- Apply saved / system theme before first paint to avoid a flash -->
@@ -230,6 +230,32 @@
     .dark input[type="range"]::-moz-range-thumb { background: #84A59D; border-color: #1A1C20; }
     input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
     input[type="range"]:focus-visible { outline: 2px solid #84A59D; outline-offset: 4px; border-radius: 999px; }
+
+    /* Stay dates: the browser's own date picker inside a card-like field (the field's border shows focus and errors) */
+    .date-field { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 10px 12px; border: 2px solid rgba(0,0,0,.1); border-radius: 1rem; background: rgba(255,255,255,.7); cursor: pointer; transition: border-color var(--dur-fast) var(--ease-soft); }
+    @media (min-width: 640px) { .date-field { padding: 12px 16px; } }
+    .dark .date-field { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.03); }
+    @media (hover: hover) and (pointer: fine) {
+      .date-field:hover { border-color: rgba(0,0,0,.25); }
+      .dark .date-field:hover { border-color: rgba(255,255,255,.25); }
+    }
+    .date-field:focus-within { border-color: #4A6B63; }
+    .dark .date-field:focus-within { border-color: #84A59D; }
+    .date-field:has([aria-invalid="true"]) { border-color: #A8552F; }
+    .dark .date-field:has([aria-invalid="true"]) { border-color: #E59872; }
+    .date-input { display: block; width: 100%; min-width: 0; min-height: 1.5rem; margin: 0; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer;
+      font: 600 1rem/1.5 var(--font-data); font-variant-numeric: tabular-nums; -webkit-appearance: none; appearance: none; color-scheme: light; } /* 16px stops iOS zooming in */
+    .dark .date-input { color-scheme: dark; }
+    .date-input:focus { outline: none; }
+    .date-input::-webkit-date-and-time-value { margin: 0; text-align: left; } /* iOS centres the date */
+    .date-input[data-empty]::-webkit-datetime-edit { color: #A3A3A3; } /* "dd/mm/yyyy" reads as a placeholder, not a date */
+    .dark .date-input[data-empty]::-webkit-datetime-edit { color: #737373; }
+    .date-input::-webkit-calendar-picker-indicator { margin-left: 4px; cursor: pointer; opacity: .55; transition: opacity var(--dur-fast) var(--ease-soft); }
+    .date-field:hover .date-input::-webkit-calendar-picker-indicator { opacity: 1; }
+
+    /* Notice popup (native <dialog>): dimmed backdrop, card zooms in */
+    .notice-dialog::backdrop { background: rgba(18,19,21,.5); backdrop-filter: blur(2px); }
+    .notice-dialog[open] { animation: lb-zoom .3s var(--ease-out) both; }
 
     .gallery-fade { transition: opacity .35s ease, transform .5s ease; }
     /* Gallery thumbnails: balanced centred rows on phones, one centred row from 640px up */
@@ -740,16 +766,32 @@
                 </div>
               </fieldset>
 
-              <!-- Step 2 -->
+              <!-- Step 2: optional dates; once both are chosen they set the number of nights -->
+              <fieldset data-sr-item class="min-w-0 space-y-3">
+                <legend class="t-label text-neutral-500 dark:text-neutral-400">2. Pilih Tarikh</legend>
+                <div class="grid grid-cols-1 min-[375px]:grid-cols-2 gap-3 sm:gap-3.5">
+                  <label for="checkinDate" class="date-field">
+                    <span class="t-label text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5"><i class="ph-bold ph-sign-in hidden sm:block text-sm text-sage-deep dark:text-sage" aria-hidden="true"></i>Daftar Masuk</span>
+                    <input id="checkinDate" type="date" class="date-input" autocomplete="off" aria-describedby="stayDatesNote" data-empty />
+                  </label>
+                  <label for="checkoutDate" class="date-field">
+                    <span class="t-label text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5"><i class="ph-bold ph-sign-out hidden sm:block text-sm text-sage-deep dark:text-sage" aria-hidden="true"></i>Daftar Keluar</span>
+                    <input id="checkoutDate" type="date" class="date-input" autocomplete="off" aria-describedby="stayDatesNote" data-empty />
+                  </label>
+                </div>
+                <p id="stayDatesNote" class="t-caption flex items-start gap-1.5 text-neutral-600 dark:text-neutral-400" aria-live="polite">Pilih tarikh untuk mengira tempoh secara automatik.</p>
+              </fieldset>
+
+              <!-- Step 3 -->
               <div data-sr-item class="space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                  <label for="nightsRange" class="t-label text-neutral-500 dark:text-neutral-400 ">2. Tempoh Penginapan</label>
-                  <span id="durationLabel" class="font-data text-[13px] sm:text-sm font-semibold text-sage-deep dark:text-sage" aria-live="polite">2 Malam (Jimat RM 20)</span>
+                  <label for="nightsRange" class="t-label text-neutral-500 dark:text-neutral-400 ">3. Tempoh Penginapan</label>
+                  <span id="durationLabel" class="font-data text-[13px] sm:text-sm font-semibold text-sage-deep dark:text-sage" aria-live="polite"><span aria-hidden="true">3H2M</span><span class="sr-only">3 Hari 2 Malam</span> (Jimat RM 20)</span>
                 </div>
                 <div class="grid grid-cols-3 gap-2.5">
-                  <button type="button" data-calc-nights="1" id="pill-1" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap">1 Malam</span><span class="block text-xs opacity-80 whitespace-nowrap">Harga biasa</span></button>
-                  <button type="button" data-calc-nights="2" id="pill-2" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap">2 Malam</span><span id="pill-save-2" class="block text-xs opacity-80 whitespace-nowrap">Jimat RM 20</span></button>
-                  <button type="button" data-calc-nights="3" id="pill-3" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap">3 Malam</span><span id="pill-save-3" class="block text-xs opacity-80 whitespace-nowrap">Jimat RM 30</span></button>
+                  <button type="button" data-calc-nights="1" id="pill-1" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap"><span aria-hidden="true">2H1M</span><span class="sr-only">2 Hari 1 Malam</span></span><span class="block text-xs opacity-80 whitespace-nowrap">Harga biasa</span></button>
+                  <button type="button" data-calc-nights="2" id="pill-2" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap"><span aria-hidden="true">3H2M</span><span class="sr-only">3 Hari 2 Malam</span></span><span id="pill-save-2" class="block text-xs opacity-80 whitespace-nowrap">Jimat RM 20</span></button>
+                  <button type="button" data-calc-nights="3" id="pill-3" class="py-2.5 px-1.5 rounded-xl border text-sm font-medium transition-all"><span class="block whitespace-nowrap"><span aria-hidden="true">4H3M</span><span class="sr-only">4 Hari 3 Malam</span></span><span id="pill-save-3" class="block text-xs opacity-80 whitespace-nowrap">Jimat RM 30</span></button>
                 </div>
                 <div>
                   <div class="flex items-center gap-4 pt-9">
@@ -778,14 +820,19 @@
                   <div class="min-w-0">
                     <span class="t-label text-neutral-400">Ringkasan Anggaran Penginapan</span>
                     <h4 id="summaryPropName" class="t-card mt-1">D'Family Homestay</h4>
-                    <p id="summaryMeta" class="text-xs text-neutral-400 mt-0.5">2 Malam</p>
+                    <p id="summaryMeta" class="text-xs text-neutral-400 mt-0.5"><span aria-hidden="true">3H2M</span><span class="sr-only">3 Hari 2 Malam</span></p>
                   </div>
                   <span id="discountBadge" class="shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-sage/25 text-[#A9CFC5] text-xs font-semibold text-center">Jimat RM 20</span>
                 </div>
 
                 <div class="space-y-3 text-sm">
+                  <div class="flex justify-between gap-4 text-neutral-300"><span>Daftar masuk</span><span id="summaryCheckin" class="text-right whitespace-nowrap text-neutral-400">Belum dipilih</span></div>
+                  <div class="flex justify-between gap-4 text-neutral-300"><span>Daftar keluar</span><span id="summaryCheckout" class="text-right whitespace-nowrap text-neutral-400">Belum dipilih</span></div>
+                </div>
+
+                <div class="space-y-3 text-sm">
                   <div class="flex justify-between gap-4 text-neutral-300"><span id="baseCalcLine">RM 160 × 2 malam</span><span id="subtotalAmount" class="font-data font-medium whitespace-nowrap">RM 320</span></div>
-                  <div id="discountRow" class="flex justify-between gap-4 text-[#A9CFC5]"><span id="discountLabel">Harga Pakej 2 Malam</span><span id="discountAmount" class="font-data font-medium whitespace-nowrap">- RM 20</span></div>
+                  <div id="discountRow" class="flex justify-between gap-4 text-[#A9CFC5]"><span id="discountLabel">Harga Pakej <span aria-hidden="true">3H2M</span><span class="sr-only">3 Hari 2 Malam</span></span><span id="discountAmount" class="font-data font-medium whitespace-nowrap">- RM 20</span></div>
                 </div>
 
                 <div class="border-t border-white/10 pt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
@@ -798,7 +845,7 @@
 
                 <div class="rounded-xl bg-white/[0.05] p-3.5 text-xs text-neutral-300 flex items-start gap-2.5">
                   <i class="ph-duotone ph-shield-check text-lg text-[#A9CFC5] shrink-0 mt-0.5" aria-hidden="true"></i>
-                  <span>Termasuk semua utiliti & Wi-Fi. Deposit keselamatan (<strong id="depositNote" class="font-data">RM 150</strong>) dikutip semasa daftar masuk dan dipulangkan sepenuhnya pada hari daftar keluar.</span>
+                  <span>Deposit minimum <span> <strong>RM50</strong> </span> atau bayaran penuh boleh dibuat lebih awal atau selewat-lewatnya sebelum daftar keluar.</span>
                 </div>
 
                 <button type="button" id="sendQuoteBtn" class="lift w-full py-4 px-2 sm:px-6 rounded-full bg-[#E3ECE6] hover:bg-white text-[#121315] font-semibold text-[13px] min-[360px]:text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 sm:gap-2.5 transition-all shadow-md">
@@ -813,6 +860,20 @@
       </div>
     </div>
   </section>
+
+  <!-- Popup shown when "Hantar Sebut Harga" is pressed before both dates are chosen -->
+  <dialog id="quoteNotice" class="notice-dialog w-[calc(100%-2rem)] max-w-sm m-auto p-6 sm:p-7 rounded-3xl bg-alabaster dark:bg-softsurface text-[#1B1D21] dark:text-[#F3F4F6] border border-black/10 dark:border-white/10 shadow-2xl" aria-labelledby="quoteNoticeTitle" aria-describedby="quoteNoticeText">
+    <div class="w-12 h-12 rounded-2xl bg-peach-light dark:bg-peach-darkbg text-peach-deep dark:text-peach flex items-center justify-center">
+      <i class="ph-duotone ph-calendar-x text-2xl" aria-hidden="true"></i>
+    </div>
+    <h2 id="quoteNoticeTitle" class="t-card mt-4">Tarikh belum lengkap</h2>
+    <p id="quoteNoticeText" class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 mt-2">Sila pilih tarikh daftar masuk dan daftar keluar dahulu sebelum menghantar sebut harga melalui WhatsApp.</p>
+    <form method="dialog" class="mt-6">
+      <button class="w-full py-3.5 px-6 rounded-full bg-[#1B1D21] hover:bg-black dark:bg-white dark:hover:bg-neutral-200 text-white dark:text-[#121315] font-semibold text-sm inline-flex items-center justify-center gap-2">
+        <i class="ph-bold ph-calendar-blank text-base" aria-hidden="true"></i>Pilih Tarikh
+      </button>
+    </form>
+  </dialog>
 
   <!-- =========================================================
        7. LOCATION, LANDMARKS & CONTACT
@@ -1111,7 +1172,7 @@
                   <div class="admin-receipt-row"><span>Homestay</span><strong id="receipt-property">—</strong></div>
                   <div class="admin-receipt-row"><span>Daftar masuk</span><strong id="receipt-checkin">—</strong></div>
                   <div class="admin-receipt-row"><span>Daftar keluar</span><strong id="receipt-checkout">—</strong></div>
-                  <div class="admin-receipt-row"><span>Bilangan malam</span><strong id="receipt-nights">—</strong></div>
+                  <div class="admin-receipt-row"><span>Tempoh</span><strong id="receipt-nights">—</strong></div>
                   <hr class="admin-receipt-rule">
                   <div class="admin-receipt-row admin-receipt-total"><span>Jumlah dibayar</span><strong id="receipt-amount">RM 0.00</strong></div>
                   <p class="admin-receipt-note" id="receipt-note"></p>
@@ -1134,7 +1195,8 @@
     // ---------------------------------------------------------
     // 0. SITE DATA — edit business details, rates & photos here
     // ---------------------------------------------------------
-    const WHATSAPP_NUMBER = "60124889920";
+    const WHATSAPP_NUMBER = "60176954045";
+    const BOOKING_WINDOW_DAYS = 365; // how far ahead guests can pick a check-in date in the calculator
     const REVIEW_DATA_URL = "assets/reviews.json";
     const REVIEW_AUTOPLAY_INTERVAL = 6500;
     const ADMIN_DEMO_PASSCODE = "1111";
@@ -1322,6 +1384,45 @@
       return `${day}/${month}/${year}`;
     }
 
+    // Date maths on "YYYY-MM-DD" values (as <input type="date"> gives them), in UTC so every day is 24 hours long
+    function dateNumber(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return Date.UTC(year, month - 1, day);
+    }
+    function nightsBetween(checkinDate, checkoutDate) {
+      return (dateNumber(checkoutDate) - dateNumber(checkinDate)) / 86400000;
+    }
+    function addDays(value, days) {
+      const date = new Date(dateNumber(value) + days * 86400000);
+      return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    // Malay day and month names, written out so quotes read the same in every browser
+    const DAY_NAMES = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+    const DAY_NAMES_SHORT = ["Ahd", "Isn", "Sel", "Rab", "Kha", "Jum", "Sab"];
+    const MONTH_NAMES = ["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"];
+    function formatWeekday(value) {
+      return DAY_NAMES[new Date(dateNumber(value)).getUTCDay()];
+    }
+    // Stay length in the day-and-night style: 3 nights → "4H3M" (4 Hari 3 Malam)
+    function formatDuration(nights) {
+      return `${nights + 1}H${nights}M`;
+    }
+    function formatDurationLong(nights) {
+      return `${nights + 1} Hari ${nights} Malam`;
+    }
+    // On the page: shows "4H3M" while screen readers hear "4 Hari 3 Malam"
+    function durationHtml(nights) {
+      return `<span aria-hidden="true">${formatDuration(nights)}</span><span class="sr-only">${formatDurationLong(nights)}</span>`;
+    }
+
+    // "2026-12-19" → "Sab, 19 Dis 2026" (or "Sabtu, 19 Dis 2026" with fullDay)
+    function formatStayDate(value, fullDay = false) {
+      const date = new Date(dateNumber(value));
+      const day = (fullDay ? DAY_NAMES : DAY_NAMES_SHORT)[date.getUTCDay()];
+      return `${day}, ${date.getUTCDate()} ${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+    }
+
     // Single source of truth for every price on the page
     function quote(propKey, nights) {
       const prop = PROPERTIES[propKey];
@@ -1448,7 +1549,7 @@
         const best = nights === prop.packages.length;
         return `
           <div class="px-1.5 py-2.5 sm:p-2.5 rounded-xl bg-white/80 dark:bg-softblack/60 ${best ? "ring-1 " + t.ring : ""}">
-            <span class="text-xs ${nights === 1 ? "text-neutral-500 dark:text-neutral-400" : t.icon} ${best ? "font-semibold" : "font-medium"} block">${nights} Malam</span>
+            <span class="text-xs ${nights === 1 ? "text-neutral-500 dark:text-neutral-400" : t.icon} ${best ? "font-semibold" : "font-medium"} block">${durationHtml(nights)}</span>
             <span class="block t-price font-data">${formatRM(q.total)}</span>
             <span class="block text-xs whitespace-nowrap ${q.discount ? t.icon + (best ? " font-semibold" : "") : "text-neutral-500 dark:text-neutral-400"}">${q.discount ? `Jimat ${formatRM(q.discount)}` : "Harga biasa"}</span>
           </div>`;
@@ -1478,7 +1579,7 @@
             <span class="font-data text-[13px] text-neutral-600 dark:text-neutral-300">${formatRM(prop.rate)} / malam</span>
           </div>
           <div class="grid grid-cols-${prop.packages.length} gap-2 sm:gap-3 text-center">${tiers}</div>
-          <p class="mt-3 text-xs text-neutral-600 dark:text-neutral-400">Setiap malam tambahan selepas ${prop.packages.length} malam: <strong class="font-data">${formatRM(prop.extraNight)}</strong></p>
+          <p class="mt-3 text-xs text-neutral-600 dark:text-neutral-400">Setiap malam tambahan selepas pakej ${formatDuration(prop.packages.length)}: <strong class="font-data">${formatRM(prop.extraNight)}</strong></p>
         </div>`;
     }
 
@@ -1859,7 +1960,14 @@
     // ---------------------------------------------------------
     // 4. INTERACTIVE QUOTATION CALCULATOR
     // ---------------------------------------------------------
-    const calcState = { property: "dfamily", nights: 2 };
+    // The estimate works without dates, but both are needed to send it on WhatsApp.
+    // When both are valid they decide the nights: a new check-in keeps the
+    // number of nights (check-out moves with it), a new check-out changes the nights, and the
+    // night buttons/slider move check-out.
+    const calcState = { property: "dfamily", nights: 2, hasCheckin: false }; // hasCheckin: a valid check-in was chosen
+    const MAX_NIGHTS = Number($("nightsRange").max);
+    const checkinInput = $("checkinDate");
+    const checkoutInput = $("checkoutDate");
 
     const PROP_BTN_IDLE = "text-left p-4 rounded-2xl border-2 border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-all";
     const PROP_BTN_ACTIVE = {
@@ -1875,9 +1983,90 @@
     }
 
     function setCalcNights(n) {
-      calcState.nights = Math.max(1, Math.min(14, Number(n) || 1));
-      $("nightsRange").value = calcState.nights;
+      calcState.nights = Math.max(1, Math.min(MAX_NIGHTS, Number(n) || 1));
+      const stay = readStay();
+      if (stay.checkinOk) checkoutInput.value = addDays(stay.checkin, calcState.nights);
       updateQuoteDisplay();
+    }
+
+    // Read both date fields: which are usable, the nights between them and the first problem to show
+    function readStay() {
+      const checkin = checkinInput.value;
+      const checkout = checkoutInput.value;
+      const today = localDateString(new Date());
+      const lastCheckin = addDays(today, BOOKING_WINDOW_DAYS);
+      const stay = { checkin, checkout, today, lastCheckin, checkinOk: false, checkoutOk: false, nights: 0, problem: null };
+      if (checkin) {
+        if (dateNumber(checkin) < dateNumber(today)) stay.problem = { input: checkinInput, text: "Tarikh daftar masuk sudah berlalu. Sila pilih tarikh lain." };
+        else if (dateNumber(checkin) > dateNumber(lastCheckin)) stay.problem = { input: checkinInput, text: `Tarikh daftar masuk terlalu jauh. Pilih tarikh sehingga ${formatStayDate(lastCheckin)}.` };
+        else stay.checkinOk = true;
+      }
+      if (checkout && !stay.problem) {
+        if (stay.checkinOk) {
+          stay.nights = nightsBetween(checkin, checkout);
+          if (stay.nights < 1) stay.problem = { input: checkoutInput, text: "Tarikh daftar keluar mesti selepas tarikh daftar masuk." };
+          else if (stay.nights > MAX_NIGHTS) stay.problem = { input: checkoutInput, text: `Maksimum ${formatDuration(MAX_NIGHTS)}. Untuk penginapan lebih lama, sila hubungi hos.` };
+          else stay.checkoutOk = true;
+        } else if (dateNumber(checkout) <= dateNumber(today)) {
+          stay.problem = { input: checkoutInput, text: "Tarikh daftar keluar mesti selepas hari ini." };
+        } else {
+          stay.checkoutOk = true; // chosen first; waits for a check-in
+        }
+      }
+      stay.complete = stay.checkinOk && stay.checkoutOk;
+      return stay;
+    }
+
+    // One date edit can fire both "input" and "change", so each new pair of values is handled once
+    let shownStayDates = "";
+    function onStayDateInput(event) {
+      if (`${checkinInput.value}|${checkoutInput.value}` === shownStayDates) return;
+      const stay = readStay();
+      if (!stay.checkin && !stay.checkout) calcState.hasCheckin = false; // both cleared: start over
+      if (event.target === checkinInput && stay.checkinOk) {
+        // Keep the nights and move check-out; only the first check-in keeps a check-out that was picked first (if it fits)
+        if (calcState.hasCheckin || !stay.checkoutOk) checkoutInput.value = addDays(stay.checkin, calcState.nights);
+        calcState.hasCheckin = true;
+      }
+      updateQuoteDisplay();
+    }
+
+    const STAY_NOTE_CLASS = {
+      hint: "t-caption flex items-start gap-1.5 text-neutral-600 dark:text-neutral-400",
+      ok: "t-caption flex items-start gap-1.5 font-medium text-sage-deep dark:text-sage",
+      error: "t-caption flex items-start gap-1.5 font-medium text-[#A8552F] dark:text-peach"
+    };
+    const STAY_NOTE_ICON = { hint: "ph-calendar-blank", ok: "ph-moon-stars", error: "ph-warning-circle" };
+
+    // Date limits for the pickers, error states, the note under the fields and the receipt's date rows.
+    // `urgent` shows a missing date as an error (used when sending is blocked).
+    function renderStayDates(stay, urgent = false) {
+      checkinInput.min = stay.today;
+      checkinInput.max = stay.lastCheckin;
+      checkoutInput.min = addDays(stay.checkinOk ? stay.checkin : stay.today, 1);
+      checkoutInput.max = addDays(stay.checkinOk ? stay.checkin : stay.lastCheckin, MAX_NIGHTS);
+      [checkinInput, checkoutInput].forEach((input) => {
+        input.setAttribute("aria-invalid", String(Boolean(stay.problem && stay.problem.input === input)));
+        input.toggleAttribute("data-empty", !input.value);
+      });
+      shownStayDates = `${checkinInput.value}|${checkoutInput.value}`;
+
+      let tone = "hint";
+      let text = "Pilih tarikh untuk mengira tempoh secara automatik.";
+      if (stay.problem) { tone = "error"; text = stay.problem.text; }
+      else if (stay.complete) { tone = "ok"; text = `${formatDuration(stay.nights)} · ${formatWeekday(stay.checkin)} → ${formatWeekday(stay.checkout)}`; }
+      else if (stay.checkinOk) text = "Pilih tarikh daftar keluar.";
+      else if (stay.checkoutOk) text = "Pilih tarikh daftar masuk.";
+      else if (urgent) text = "Pilih tarikh daftar masuk dan daftar keluar.";
+      if (urgent && tone === "hint") tone = "error";
+      const note = $("stayDatesNote");
+      note.className = STAY_NOTE_CLASS[tone];
+      note.innerHTML = `<i class="ph-bold ${STAY_NOTE_ICON[tone]} text-[15px] mt-px shrink-0" aria-hidden="true"></i><span>${escapeHtml(text)}</span>`;
+
+      [[$("summaryCheckin"), stay.checkinOk, stay.checkin], [$("summaryCheckout"), stay.checkoutOk, stay.checkout]].forEach(([cell, ok, value]) => {
+        cell.textContent = ok ? formatStayDate(value) : "Belum dipilih";
+        cell.className = `text-right whitespace-nowrap ${ok ? "font-data font-medium" : "text-neutral-400"}`;
+      });
     }
 
     // Keep the slider bubble centred over the handle (22px wide) and fill the track up to it
@@ -1885,15 +2074,17 @@
       const range = $("nightsRange");
       const pct = (nights - Number(range.min)) / (Number(range.max) - Number(range.min));
       const bubble = $("nightsBubble");
-      bubble.textContent = `${nights} malam`;
+      bubble.textContent = `${nights} malam`; // the slider counts nights
       bubble.style.left = `calc(${pct * 100}% + ${11 - pct * 22}px)`;
       range.style.setProperty("--fill", `calc(${pct * 100}% + ${11 - pct * 22}px)`);
     }
 
     function updateQuoteDisplay() {
+      const stay = readStay();
+      if (stay.complete) calcState.nights = stay.nights; // chosen dates decide the nights
       const { prop, subtotal, total, discount, avg } = quote(calcState.property, calcState.nights);
       const nights = calcState.nights;
-      const nightWord = "Malam";
+      renderStayDates(stay);
 
       Object.keys(PROPERTIES).forEach((key) => {
         const btn = $(`select-${key}`);
@@ -1912,12 +2103,13 @@
         $(`pill-save-${n}`).textContent = saving ? `Jimat ${formatRM(saving)}` : "Harga biasa";
       });
 
-      $("durationLabel").textContent = `${nights} ${nightWord}${discount ? ` (Jimat ${formatRM(discount)})` : " (Harga Biasa)"}`;
-      $("nightsRange").setAttribute("aria-valuetext", `${nights} ${nightWord.toLowerCase()}`);
+      $("durationLabel").innerHTML = `${durationHtml(nights)}${discount ? ` (Jimat ${formatRM(discount)})` : " (Harga Biasa)"}`;
+      $("nightsRange").value = nights;
+      $("nightsRange").setAttribute("aria-valuetext", `${nights} malam`);
       updateNightsBubble(nights);
 
       $("summaryPropName").textContent = prop.name;
-      $("summaryMeta").textContent = `${nights} ${nightWord}`;
+      $("summaryMeta").innerHTML = durationHtml(nights);
 
       const badge = $("discountBadge");
       const badgeChanged = badge.textContent !== (discount ? `Jimat ${formatRM(discount)}` : "Harga Biasa");
@@ -1925,7 +2117,7 @@
         badge.textContent = `Jimat ${formatRM(discount)}`;
         badge.className = "shrink-0 whitespace-nowrap px-3 py-1 rounded-full bg-sage/25 text-[#A9CFC5] text-xs font-semibold text-center";
         $("discountRow").hidden = false;
-        $("discountLabel").textContent = `Harga Pakej ${nights} Malam`;
+        $("discountLabel").innerHTML = `Harga Pakej ${durationHtml(nights)}`;
         $("discountAmount").textContent = `- ${formatRM(discount)}`;
       } else {
         badge.textContent = "Harga Biasa";
@@ -1934,26 +2126,52 @@
       }
 
       if (badgeChanged) replayAnimation(badge, "pop");
-      $("baseCalcLine").textContent = `${formatRM(prop.rate)} × ${nights} ${nightWord.toLowerCase()}`;
+      $("baseCalcLine").textContent = `${formatRM(prop.rate)} × ${nights} malam`; // the rate is per night, so the sum stays in nights
       $("subtotalAmount").textContent = formatRM(subtotal);
       animateAmount($("finalTotalAmount"), total);
       $("finalTotalSr").textContent = formatRM(total);
       $("avgPerNightNote").textContent = `Purata ${formatRM(avg)} / malam`;
-      $("depositNote").textContent = formatRM(prop.deposit);
     }
 
+    // Popup for a missing date; once closed, the first empty date field gets focus
+    const quoteNotice = $("quoteNotice");
+    let noticeReturnField = null;
+    function showMissingDateNotice(stay) {
+      const missing = !stay.checkin && !stay.checkout ? "tarikh daftar masuk dan daftar keluar" : !stay.checkin ? "tarikh daftar masuk" : "tarikh daftar keluar";
+      $("quoteNoticeText").textContent = `Sila pilih ${missing} dahulu sebelum menghantar sebut harga melalui WhatsApp.`;
+      noticeReturnField = stay.checkin ? checkoutInput : checkinInput;
+      renderStayDates(stay, true);
+      if (typeof quoteNotice.showModal === "function") quoteNotice.showModal();
+      else noticeReturnField.focus(); // very old browsers: the red note under the dates explains
+    }
+    quoteNotice.addEventListener("close", () => { if (noticeReturnField) noticeReturnField.focus(); noticeReturnField = null; });
+    quoteNotice.addEventListener("click", (event) => { // a click on the dimmed backdrop closes it
+      const box = quoteNotice.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) quoteNotice.close();
+    });
+
     function sendQuoteViaWhatsApp() {
+      const stay = readStay();
+      if (!stay.checkin || !stay.checkout) { showMissingDateNotice(stay); return; }
+      if (!stay.complete) {
+        // Wrong dates (e.g. check-out before check-in): the note under the fields explains, so point to the field
+        renderStayDates(stay, true);
+        (stay.problem ? stay.problem.input : checkinInput).focus();
+        return;
+      }
       const { prop, discount, total } = quote(calcState.property, calcState.nights);
       const nights = calcState.nights;
       const lines = [
         "Salam, saya telah membuat sebut harga penginapan di laman web anda dan ingin menyemak kekosongan:",
         "",
         `• *Homestay:* ${prop.name}`,
-        `• *Tempoh:* ${nights} Malam`,
-        discount ? `• *Harga Pakej:* Jimat ${formatRM(discount)}` : `• *Kadar:* ${formatRM(prop.rate)} semalam`,
-        `• *Anggaran Jumlah:* ${formatRM(total)} (+ deposit keselamatan ${formatRM(prop.deposit)} yang akan dipulangkan)`,
+        `• *Daftar Masuk:* ${formatStayDate(stay.checkin, true)}`,
+        `• *Daftar Keluar:* ${formatStayDate(stay.checkout, true)}`,
+        `• *Tempoh:* ${formatDuration(nights)} (${formatDurationLong(nights)})`,
+        ...(discount ? [`• *Potongan:* ${formatRM(discount)}`] : []),
+        `• *Anggaran Jumlah:* ${formatRM(total)}`,
         "",
-        "Boleh saya tahu tarikh yang masih kosong? Terima kasih!"
+        "Adakah tarikh ini masih kosong? Terima kasih!"
       ];
       window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
     }
@@ -1962,6 +2180,15 @@
     document.querySelectorAll("[data-calc-nights]").forEach((b) => b.addEventListener("click", () => setCalcNights(b.dataset.calcNights)));
     document.querySelectorAll("[data-adjust-nights]").forEach((b) => b.addEventListener("click", () => setCalcNights(calcState.nights + Number(b.dataset.adjustNights))));
     $("nightsRange").addEventListener("input", (e) => setCalcNights(e.target.value));
+    [checkinInput, checkoutInput].forEach((input) => {
+      input.addEventListener("input", onStayDateInput);
+      input.addEventListener("change", onStayDateInput);
+      // With a mouse, open the calendar from anywhere in the field, not only from its small icon
+      input.addEventListener("click", () => {
+        if (!window.matchMedia("(pointer: fine)").matches || typeof input.showPicker !== "function") return;
+        try { input.showPicker(); } catch (e) { /* not allowed here (e.g. inside a cross-origin frame): the icon still works */ }
+      });
+    });
     $("sendQuoteBtn").addEventListener("click", sendQuoteViaWhatsApp);
 
     // ---------------------------------------------------------
@@ -2117,13 +2344,6 @@
       element.textContent = text;
       element.dataset.state = state;
     }
-    function adminDateNumber(value) {
-      const [year, month, day] = value.split("-").map(Number);
-      return Date.UTC(year, month - 1, day);
-    }
-    function adminNights(checkinDate, checkoutDate) {
-      return (adminDateNumber(checkoutDate) - adminDateNumber(checkinDate)) / 86400000;
-    }
     function adminMonthBounds(monthKey) {
       const [year, month] = monthKey.split("-").map(Number);
       const nextMonth = new Date(Date.UTC(year, month, 1));
@@ -2145,9 +2365,9 @@
         const stayStart = booking.checkin > bounds.start ? booking.checkin : bounds.start;
         const stayEnd = booking.checkout < bounds.end ? booking.checkout : bounds.end;
         if (stayStart >= stayEnd) return;
-        const nights = adminNights(stayStart, stayEnd);
+        const nights = nightsBetween(stayStart, stayEnd);
         occupiedNights += nights;
-        revenue += booking.amount * nights / adminNights(booking.checkin, booking.checkout);
+        revenue += booking.amount * nights / nightsBetween(booking.checkin, booking.checkout);
         nightsByProperty.set(booking.property, (nightsByProperty.get(booking.property) || 0) + nights);
         bookingCount += 1;
       });
@@ -2220,7 +2440,7 @@
         "receipt-property": values.get("property") || "—",
         "receipt-checkin": checkinDate ? formatBookingDate(checkinDate) : "—",
         "receipt-checkout": checkoutDate ? formatBookingDate(checkoutDate) : "—",
-        "receipt-nights": validStay ? String(adminNights(checkinDate, checkoutDate)) : "—",
+        "receipt-nights": validStay ? formatDuration(nightsBetween(checkinDate, checkoutDate)) : "—",
         "receipt-amount": adminCurrency(Number.isFinite(amount) && amount > 0 ? amount : 0)
       };
       Object.entries(preview).forEach(([id, value]) => { $(id).textContent = value; });
@@ -2368,10 +2588,10 @@
       const checkout = String(form.get("checkout") || "");
       const key = Object.keys(PROPERTIES).find((k) => PROPERTIES[k].name === form.get("property"));
       if (!key || !checkin || !checkout || checkin >= checkout) return;
-      const nights = adminNights(checkin, checkout);
+      const nights = nightsBetween(checkin, checkout);
       const q = quote(key, nights);
       $("admin-amount").value = q.total;
-      $("admin-amount-hint").textContent = `Dicadangkan mengikut harga pakej laman web: ${nights} malam = ${formatRM(q.total)}. Ubah jika harga lain telah dipersetujui.`;
+      $("admin-amount-hint").textContent = `Dicadangkan mengikut harga pakej laman web: ${formatDuration(nights)} = ${formatRM(q.total)}. Ubah jika harga lain telah dipersetujui.`;
     }
 
     loadAdminData();
