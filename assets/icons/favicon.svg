@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- D'Family & D'Zehra Homestay: white house on sage green -->
+  <rect width="64" height="64" rx="15" fill="#4A6B63"/>
+  <path d="M32 12 L54 31 H47 V50 Q47 52 45 52 H19 Q17 52 17 50 V31 H10 Z" fill="#FAF8F5" stroke="#FAF8F5" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M27 57 V45 A5 5 0 0 1 37 45 V57 Z" fill="#4A6B63"/>
+</svg>

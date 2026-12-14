@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF8F5" />
+  <!-- Favicon: SVG for modern browsers, .ico for the rest (sizes="32x32" stops Chrome preferring it over the SVG),
+       PNGs for Android and iPhone home screens. Source drawings: assets/icons/*.svg -->
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <title>D'Family & D'Zehra Homestay</title>
   <meta name="description" content="Homestay keluarga yang selesa dan minimalis di Kg Sebatu, Merlimau, Melaka. Terokai D'Family Homestay dan D'Zehra Homestay dengan harga telus dan sebut harga segera." />
 
@@ -117,7 +123,7 @@
     @media print { [data-sr].pending [data-sr-item], [data-sr].pending [data-sr-children] > * { opacity: 1 !important; transform: none !important; } }
 
     /* Hero: photo settles in, text rises after it */
-    @keyframes hero-settle { from { transform: scale(1.12); } to { transform: scale(1.05); } }
+    @keyframes hero-settle { from { transform: scale(1.14); } to { transform: scale(1.08); } }
     @keyframes rise { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
     @keyframes lift { from { transform: translate3d(0, 10px, 0); } to { transform: none; } }
     @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -127,7 +133,8 @@
     @keyframes lb-zoom { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
     @keyframes drop-in { from { opacity: 0; transform: translate3d(0, -8px, 0); } to { opacity: 1; transform: none; } }
     @keyframes bar-up { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
-    .hero-img { transform: scale(1.05); animation: hero-settle 1.8s var(--ease-out) both; }
+    /* scale(1.08) leaves 4% of spare photo above and below, so the scroll drift (JS sets `translate`) never shows an edge */
+    .hero-img { transform: scale(1.08); animation: hero-settle 1.8s var(--ease-out) both; will-change: transform; }
     .hero-in > * { animation: lift .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
 
     /* Buttons and button-like links: same timing everywhere, gentle press feedback */
@@ -137,7 +144,11 @@
     /* Images: soft cross-fade between photos, slow zoom on hover */
     .gallery-fade { transition: opacity .45s var(--ease-soft), transform .9s var(--ease-out); }
     .gallery-fade.is-swapping { opacity: .35; transform: scale(1.015); }
-    .ficon { transition: transform var(--dur) var(--ease-out); }
+    /* Amenity icons: springy pop just after their card slides in (phones and desktop alike), then tilt on hover */
+    .ficon { transition: transform var(--dur) var(--ease-out), scale .55s cubic-bezier(.34,1.56,.64,1), opacity .35s var(--ease-soft);
+      transition-delay: 0s, calc(var(--sr-i, 0) * 85ms + .22s), calc(var(--sr-i, 0) * 85ms + .22s); }
+    [data-sr].pending .ficon { scale: .4; opacity: 0; }
+    .sr-instant .ficon { transition: none !important; }
     .lift-card { transition: translate var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out); }
     @media (hover: hover) and (pointer: fine) {
       .stage:hover .gallery-fade:not(.is-swapping) { transform: scale(1.035); }
@@ -216,6 +227,30 @@
     .review-in { animation: slide-in-x .45s var(--ease-out) both; }
     #lightboxModal.flex { animation: fade-in .25s var(--ease-soft); }
     .lb-in { animation: lb-zoom .4s var(--ease-out) both; }
+    /* Mobile menu leaves the way it came in */
+    @keyframes drop-out { to { opacity: 0; transform: translate3d(0, -8px, 0); } }
+    #mobileDrawer.is-closing { animation: drop-out .2s var(--ease-soft) both; pointer-events: none; }
+    /* Mobile quick-action bar slides up once the page has loaded */
+    .quick-bar { animation: bar-up .5s var(--ease-out) .35s both; }
+
+    /* Theme switch: the new colours spread out in a circle from the toggle (View Transitions; JS runs the circle).
+       Browsers without View Transitions simply switch. Page transitions are paused while the snapshot animates. */
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+
+    /* Small feedback in the calculator */
+    @keyframes select-pop { 0% { scale: 1; } 45% { scale: 1.03; } 100% { scale: 1; } }
+    @keyframes field-flash { from { box-shadow: 0 0 0 0 rgba(132,165,157,.6); } to { box-shadow: 0 0 0 10px rgba(132,165,157,0); } }
+    @keyframes nudge { 0%, 100% { translate: 0 0; } 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+    @keyframes note-in { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
+    .select-pop { animation: select-pop .4s var(--ease-out); }   /* a homestay or night option just chosen */
+    .is-updated { animation: field-flash .9s var(--ease-out); }  /* a date the calculator moved for you */
+    .nudge { animation: nudge .45s var(--ease-soft); }           /* a date that still needs attention */
+    .note-in { animation: note-in .3s var(--ease-out); }         /* new text in the date note or the receipt */
+    /* WhatsApp icon tilts on hover (mouse) and on press (touch) */
+    .wa-icon { display: inline-block; transition: transform var(--dur) cubic-bezier(.34,1.56,.64,1); }
+    .lift:active .wa-icon { transform: rotate(-12deg) scale(1.12); }
+    @media (hover: hover) and (pointer: fine) { .lift:hover .wa-icon { transform: rotate(-12deg) scale(1.12); } }
 
     /* Custom range slider */
     input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
@@ -232,7 +267,8 @@
     input[type="range"]:focus-visible { outline: 2px solid #84A59D; outline-offset: 4px; border-radius: 999px; }
 
     /* Stay dates: the browser's own date picker inside a card-like field (the field's border shows focus and errors) */
-    .date-field { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 10px 12px; border: 2px solid rgba(0,0,0,.1); border-radius: 1rem; background: rgba(255,255,255,.7); cursor: pointer; transition: border-color var(--dur-fast) var(--ease-soft); }
+    .date-field { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 10px 12px; border: 2px solid rgba(0,0,0,.1); border-radius: 1rem; background: rgba(255,255,255,.7); cursor: pointer; transition: border-color var(--dur-fast) var(--ease-soft), scale var(--dur-fast) var(--ease-soft); }
+    .date-field:active { scale: .985; } /* same press feedback as the buttons, for mouse and touch */
     @media (min-width: 640px) { .date-field { padding: 12px 16px; } }
     .dark .date-field { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.03); }
     @media (hover: hover) and (pointer: fine) {
@@ -253,9 +289,17 @@
     .date-input::-webkit-calendar-picker-indicator { margin-left: 4px; cursor: pointer; opacity: .55; transition: opacity var(--dur-fast) var(--ease-soft); }
     .date-field:hover .date-input::-webkit-calendar-picker-indicator { opacity: 1; }
 
-    /* Notice popup (native <dialog>): dimmed backdrop, card zooms in */
-    .notice-dialog::backdrop { background: rgba(18,19,21,.5); backdrop-filter: blur(2px); }
-    .notice-dialog[open] { animation: lb-zoom .3s var(--ease-out) both; }
+    /* Notice popup (native <dialog>): card and dimmed backdrop fade/zoom both in and out.
+       Browsers without @starting-style just show and hide it. */
+    .notice-dialog { opacity: 0; scale: .95; translate: 0 10px;
+      transition: opacity .25s var(--ease-soft), scale .35s var(--ease-out), translate .35s var(--ease-out), overlay .35s allow-discrete, display .35s allow-discrete; }
+    .notice-dialog[open] { opacity: 1; scale: 1; translate: 0 0; }
+    .notice-dialog::backdrop { background-color: rgba(18,19,21,0); backdrop-filter: blur(0); transition: background-color .3s var(--ease-soft), backdrop-filter .3s var(--ease-soft), overlay .3s allow-discrete, display .3s allow-discrete; }
+    .notice-dialog[open]::backdrop { background-color: rgba(18,19,21,.5); backdrop-filter: blur(2px); }
+    @starting-style {
+      .notice-dialog[open] { opacity: 0; scale: .95; translate: 0 10px; }
+      .notice-dialog[open]::backdrop { background-color: rgba(18,19,21,0); backdrop-filter: blur(0); }
+    }
 
     .gallery-fade { transition: opacity .35s ease, transform .5s ease; }
     /* Gallery thumbnails: balanced centred rows on phones, one centred row from 640px up */
@@ -417,7 +461,9 @@
       html { scroll-behavior: auto !important; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
       [data-sr].pending [data-sr-item], [data-sr].pending [data-sr-children] > * { opacity: 1 !important; transform: none !important; }
-      .hero-img, .hero-in > *, .lb-in, .review-in, #mobileDrawer:not(.hidden), #mobileDrawer:not(.hidden) .mobile-link { animation: none !important; }
+      .hero-img, .hero-in > *, .lb-in, .review-in, #mobileDrawer:not(.hidden), #mobileDrawer:not(.hidden) .mobile-link, .quick-bar { animation: none !important; }
+      .notice-dialog::backdrop { transition: none !important; }
+      .hero-img { translate: none !important; }
       html :is(button, a[href][class*="rounded"]):not(:disabled):active { scale: 1; }
     }
   </style>
@@ -849,7 +895,7 @@
                 </div>
 
                 <button type="button" id="sendQuoteBtn" class="lift w-full py-4 px-2 sm:px-6 rounded-full bg-[#E3ECE6] hover:bg-white text-[#121315] font-semibold text-[13px] min-[360px]:text-sm whitespace-nowrap inline-flex items-center justify-center gap-2 sm:gap-2.5 transition-all shadow-md">
-                  <i class="ph-fill ph-whatsapp-logo text-xl text-[#1F513F]" aria-hidden="true"></i>
+                  <i class="wa-icon ph-fill ph-whatsapp-logo text-xl text-[#1F513F]" aria-hidden="true"></i>
                   <span>Hantar<span class="hidden sm:inline lg:hidden xl:inline"> Sebut Harga</span> melalui WhatsApp</span>
                 </button>
               </div>
@@ -993,7 +1039,7 @@
   </footer>
 
   <!-- Mobile sticky quick-action bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-alabaster/95 dark:bg-softsurface/95 backdrop-blur-md border-t border-black/10 dark:border-white/10 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center gap-2.5">
+  <div class="quick-bar md:hidden fixed bottom-0 inset-x-0 z-30 bg-alabaster/95 dark:bg-softsurface/95 backdrop-blur-md border-t border-black/10 dark:border-white/10 px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] flex items-center gap-2.5">
     <a href="#calculator" class="flex-1 h-11 px-3 whitespace-nowrap rounded-full bg-[#1B1D21] dark:bg-white text-white dark:text-[#121315] text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
       <i class="ph-bold ph-calculator text-base" aria-hidden="true"></i><span>Sebut Harga</span>
     </a>
@@ -1965,6 +2011,7 @@
     // number of nights (check-out moves with it), a new check-out changes the nights, and the
     // night buttons/slider move check-out.
     const calcState = { property: "dfamily", nights: 2, hasCheckin: false }; // hasCheckin: a valid check-in was chosen
+    let calcRendered = false; // no "just chosen" animations on the first render
     const MAX_NIGHTS = Number($("nightsRange").max);
     const checkinInput = $("checkinDate");
     const checkoutInput = $("checkoutDate");
@@ -1982,10 +2029,35 @@
       updateQuoteDisplay();
     }
 
+    // Move check-out to match the nights; the field glows briefly so the change is noticed
+    function moveCheckout(checkin) {
+      const value = addDays(checkin, calcState.nights);
+      if (checkoutInput.value === value) return;
+      checkoutInput.value = value;
+      replayAnimation(checkoutInput.closest(".date-field"), "is-updated");
+    }
+
+    // Swap an option's look; one that has just been chosen gets a small pop (kept going if a re-render lands mid-pop)
+    function setOptionState(el, active, activeClass, idleClass) {
+      const wasActive = el.getAttribute("aria-pressed") === "true";
+      const popping = el.classList.contains("select-pop");
+      el.className = active ? activeClass : idleClass;
+      el.setAttribute("aria-pressed", String(active));
+      if (active && !wasActive && calcRendered) replayAnimation(el, "select-pop");
+      else if (active && popping) el.classList.add("select-pop");
+    }
+
+    // Set new text and fade it in, only when it actually changed
+    function setTextIn(el, text) {
+      if (el.textContent === text) return;
+      el.textContent = text;
+      if (calcRendered) replayAnimation(el, "note-in");
+    }
+
     function setCalcNights(n) {
       calcState.nights = Math.max(1, Math.min(MAX_NIGHTS, Number(n) || 1));
       const stay = readStay();
-      if (stay.checkinOk) checkoutInput.value = addDays(stay.checkin, calcState.nights);
+      if (stay.checkinOk) moveCheckout(stay.checkin);
       updateQuoteDisplay();
     }
 
@@ -2025,7 +2097,7 @@
       if (!stay.checkin && !stay.checkout) calcState.hasCheckin = false; // both cleared: start over
       if (event.target === checkinInput && stay.checkinOk) {
         // Keep the nights and move check-out; only the first check-in keeps a check-out that was picked first (if it fits)
-        if (calcState.hasCheckin || !stay.checkoutOk) checkoutInput.value = addDays(stay.checkin, calcState.nights);
+        if (calcState.hasCheckin || !stay.checkoutOk) moveCheckout(stay.checkin);
         calcState.hasCheckin = true;
       }
       updateQuoteDisplay();
@@ -2060,12 +2132,14 @@
       else if (urgent) text = "Pilih tarikh daftar masuk dan daftar keluar.";
       if (urgent && tone === "hint") tone = "error";
       const note = $("stayDatesNote");
-      note.className = STAY_NOTE_CLASS[tone];
+      const noteChanged = note.textContent !== text || !note.className.startsWith(STAY_NOTE_CLASS[tone]);
+      note.className = STAY_NOTE_CLASS[tone] + (note.classList.contains("note-in") ? " note-in" : ""); // keep a fade that is still running
       note.innerHTML = `<i class="ph-bold ${STAY_NOTE_ICON[tone]} text-[15px] mt-px shrink-0" aria-hidden="true"></i><span>${escapeHtml(text)}</span>`;
+      if (noteChanged && calcRendered) replayAnimation(note, "note-in");
 
       [[$("summaryCheckin"), stay.checkinOk, stay.checkin], [$("summaryCheckout"), stay.checkoutOk, stay.checkout]].forEach(([cell, ok, value]) => {
-        cell.textContent = ok ? formatStayDate(value) : "Belum dipilih";
-        cell.className = `text-right whitespace-nowrap ${ok ? "font-data font-medium" : "text-neutral-400"}`;
+        cell.className = `text-right whitespace-nowrap ${ok ? "font-data font-medium" : "text-neutral-400"}${cell.classList.contains("note-in") ? " note-in" : ""}`;
+        setTextIn(cell, ok ? formatStayDate(value) : "Belum dipilih");
       });
     }
 
@@ -2089,14 +2163,12 @@
       Object.keys(PROPERTIES).forEach((key) => {
         const btn = $(`select-${key}`);
         const active = key === calcState.property;
-        btn.className = active ? PROP_BTN_ACTIVE[key] : PROP_BTN_IDLE;
-        btn.setAttribute("aria-pressed", String(active));
+        setOptionState(btn, active, PROP_BTN_ACTIVE[key], PROP_BTN_IDLE);
       });
 
       [1, 2, 3].forEach((n) => {
         const pill = $(`pill-${n}`);
-        pill.className = nights === n ? PILL_ACTIVE : PILL_IDLE;
-        pill.setAttribute("aria-pressed", String(nights === n));
+        setOptionState(pill, nights === n, PILL_ACTIVE, PILL_IDLE);
       });
       [2, 3].forEach((n) => {
         const saving = quote(calcState.property, n).discount;
@@ -2131,6 +2203,7 @@
       animateAmount($("finalTotalAmount"), total);
       $("finalTotalSr").textContent = formatRM(total);
       $("avgPerNightNote").textContent = `Purata ${formatRM(avg)} / malam`;
+      calcRendered = true;
     }
 
     // Popup for a missing date; once closed, the first empty date field gets focus
@@ -2144,7 +2217,12 @@
       if (typeof quoteNotice.showModal === "function") quoteNotice.showModal();
       else noticeReturnField.focus(); // very old browsers: the red note under the dates explains
     }
-    quoteNotice.addEventListener("close", () => { if (noticeReturnField) noticeReturnField.focus(); noticeReturnField = null; });
+    quoteNotice.addEventListener("close", () => {
+      if (!noticeReturnField) return;
+      noticeReturnField.focus();
+      replayAnimation(noticeReturnField.closest(".date-field"), "nudge"); // point at the field to fill
+      noticeReturnField = null;
+    });
     quoteNotice.addEventListener("click", (event) => { // a click on the dimmed backdrop closes it
       const box = quoteNotice.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) quoteNotice.close();
@@ -2156,7 +2234,9 @@
       if (!stay.complete) {
         // Wrong dates (e.g. check-out before check-in): the note under the fields explains, so point to the field
         renderStayDates(stay, true);
-        (stay.problem ? stay.problem.input : checkinInput).focus();
+        const field = stay.problem ? stay.problem.input : checkinInput;
+        field.focus();
+        replayAnimation(field.closest(".date-field"), "nudge");
         return;
       }
       const { prop, discount, total } = quote(calcState.property, calcState.nights);
@@ -2221,25 +2301,47 @@
       document.querySelector('meta[name="theme-color"]').content = isDark ? "#121315" : "#FAF8F5";
     }
     applyTheme(document.documentElement.classList.contains("dark"));
-    $("themeToggle").addEventListener("click", () => {
+    $("themeToggle").addEventListener("click", (event) => {
       const isNowDark = !document.documentElement.classList.contains("dark");
-      applyTheme(isNowDark);
-      replayAnimation(themeIcon, "spin-in");
+      const swap = () => { applyTheme(isNowDark); replayAnimation(themeIcon, "spin-in"); };
       try { localStorage.setItem("dstay-theme", isNowDark ? "dark" : "light"); } catch (e) {}
+      if (typeof document.startViewTransition !== "function" || reducedMotion()) { swap(); return; }
+      // The new theme spreads out in a circle from the toggle button
+      const box = event.currentTarget.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const root = document.documentElement;
+      root.classList.add("theme-switching");
+      const transition = document.startViewTransition(swap);
+      transition.ready.then(() => root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+      )).catch(() => {});
+      const done = () => root.classList.remove("theme-switching");
+      transition.finished.finally(done);
+      setTimeout(done, 1000); // safety net: page transitions must never stay switched off
     });
 
     const mobileMenuBtn = $("mobileMenuBtn");
     const mobileDrawer = $("mobileDrawer");
+    let drawerTimer = 0;
     function setDrawer(open) {
-      if (open === !mobileDrawer.classList.contains("hidden")) return;
-      mobileDrawer.classList.toggle("hidden", !open);
+      const isOpen = !mobileDrawer.classList.contains("hidden") && !mobileDrawer.classList.contains("is-closing");
+      if (open === isOpen) return;
       mobileMenuBtn.setAttribute("aria-expanded", String(open));
       mobileMenuBtn.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
       $("mobileMenuIcon").className = open ? "ph ph-x text-xl spin-in" : "ph ph-list text-xl spin-in";
+      clearTimeout(drawerTimer);
+      if (open) { mobileDrawer.classList.remove("is-closing", "hidden"); return; }
+      // Play the closing animation, then hide (straight away for reduced motion)
+      mobileDrawer.classList.add("is-closing");
+      drawerTimer = setTimeout(() => mobileDrawer.classList.replace("is-closing", "hidden"), reducedMotion() ? 0 : 210);
     }
-    mobileMenuBtn.addEventListener("click", () => setDrawer(mobileDrawer.classList.contains("hidden")));
+    const drawerOpen = () => mobileMenuBtn.getAttribute("aria-expanded") === "true";
+    mobileMenuBtn.addEventListener("click", () => setDrawer(!drawerOpen()));
     document.querySelectorAll(".mobile-link").forEach((link) => link.addEventListener("click", () => setDrawer(false)));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !mobileDrawer.classList.contains("hidden")) { setDrawer(false); mobileMenuBtn.focus(); } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawerOpen()) { setDrawer(false); mobileMenuBtn.focus(); } });
     document.addEventListener("pointerdown", (e) => { if (!$("navbar").contains(e.target)) setDrawer(false); });
 
     // ---------------------------------------------------------
@@ -2291,6 +2393,24 @@
     }
 
     // Highlight the menu item for the section in the middle of the screen
+    // Hero photo drifts a little slower than the page as you scroll past it. Only `translate` changes (cheap on phones),
+    // and never by more than the 4% spare photo that scale(1.08) leaves, so no edge ever shows.
+    function initHeroParallax() {
+      const img = document.querySelector(".hero-img");
+      if (!img || reducedMotion()) return;
+      const frame = img.parentElement;
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const box = frame.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) return; // off screen: nothing to do
+        const spare = box.height * 0.04 - 1;
+        img.style.translate = `0 ${Math.max(0, Math.min(spare, -box.top * 0.12)).toFixed(1)}px`;
+      };
+      window.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    }
+
     function initSectionSpy() {
       const links = [...document.querySelectorAll('.nav-link[href^="#"], .mobile-link[href^="#"]')];
       const sections = [...new Set([...document.querySelectorAll('.nav-link[href^="#"]')].map((a) => a.getAttribute("href").slice(1)))]
@@ -2712,6 +2832,7 @@
     initShowcase();
     updateQuoteDisplay();
     initScrollReveal();
+    initHeroParallax();
     initSectionSpy();
     loadReviews();
   </script>
